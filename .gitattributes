@@ -1,0 +1,9 @@
+* text=auto eol=lf
+sim/physics-v03.mjs -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.glb binary
+*.tri binary
+*.umap binary
+*.uasset binary

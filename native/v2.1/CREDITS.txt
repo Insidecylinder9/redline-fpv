@@ -1,0 +1,45 @@
+RedLine FPV   /   V2.1   /   La Rotonde
+Free community build   ·   Grigny, France
+
+TURNTABLE, OPERATOR CAB AND APRON
+
+“Photogrammetry - SNCF trains roundhouse, Grigny”
+David SEVE (hbvr)  ·  https://sketchfab.com/hbvr
+https://sketchfab.com/3d-models/photogrammetry-sncf-trains-roundhouse-grigny-bae49f85e82445e0b839da9124b5438b
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The original GLB is also titled “SNCF trains roundhouse in France”.
+Retrieved from the Objaverse archive with embedded authorship and licence.
+https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-035/bae49f85e82445e0b839da9124b5438b.glb
+SHA256 BDA199513DA8B222CA2DFD797050C770A1D24FD3AAB53E66DF6FE6E8E0DBBD37
+
+David SEVE's scan was scaled, leveled and rotated for the simulator.
+The game adds its own lighting, material response and collision geometry.
+Version 2.1 also removes disconnected fragments and adjusts the outer apron.
+The wider building, equipment and surrounding grounds are artistic
+reconstructions. The CC BY 4.0 license covers the scan. It does not
+necessarily grant rights in every marking or trademark depicted. No
+endorsement by the creator, SNCF or the city is implied.
+
+HALL REFERENCES
+
+Regional heritage inventory IA69001604, Rotonde de Grigny
+https://patrimoine.auvergnerhonealpes.fr/dossier/IA69001604
+Interior and exterior photography for reference only
+https://www.deambulations-photos.com/portfolio/france/galerie-rotonde-sncf-grigny-69/
+https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/la-rotonde-centre-de-triage-ferroviaire
+The photographs were not used as textures.
+
+MATERIALS AND TOOLS
+
+Poly Haven surface maps  ·  CC0 1.0  ·  https://polyhaven.com/license
+See THIRD-PARTY.txt for the source list and additional software notices.
+
+Poly Haven, CC0 1.0
+https://polyhaven.com/a/rusty_iron_02
+https://polyhaven.com/a/rusty_metal_04
+
+RedLine FPV uses Unreal® Engine. Unreal® is a trademark or registered
+trademark of Epic Games, Inc. in the United States of America and elsewhere.
+Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.

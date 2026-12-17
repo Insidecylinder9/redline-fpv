@@ -1,0 +1,25 @@
+RedLine FPV | Windows player agreement
+
+Review these terms before playing. By using the Windows game, you agree
+to them. If you disagree, do not use this build.
+
+The game is free to download and play. The project license covers the
+original RedLine FPV code. Separate licenses apply to assets and third-party
+components. See LICENSE, CREDITS.txt, NOTICES.txt and THIRD-PARTY.txt.
+
+You may run, copy, display and publicly perform the included Unreal Engine
+technology solely as the compiled, inseparable part of this game needed
+to play it. No permission is granted to use that technology separately or
+to incorporate it into another product. Developers can obtain Unreal
+Engine directly from Epic under its own agreement.
+https://www.unrealengine.com/eula/unreal
+
+To the fullest extent permitted by applicable law, RedLine FPV and its
+licensors, including Epic, disclaim all representations, warranties,
+conditions and liability relating to the Unreal Engine technology. It
+is provided as is. This includes express, implied and statutory terms
+about quality, fitness for a purpose and non-infringement. No mandatory
+legal rights are excluded. These terms do not restrict rights granted
+independently in the project's original source code or third-party works.
+
+RedLine FPV is practice software. It does not control a real aircraft.
