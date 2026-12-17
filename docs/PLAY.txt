@@ -1,0 +1,65 @@
+RedLine FPV   /   BANDO PRACTICE 1.0
+
+Extract the ZIP. Open index.html in desktop Edge or Chrome with graphics
+acceleration and WebGL 2 enabled. The simulator runs offline. No account
+or installation is needed. If necessary, try Flight settings > Render
+resolution > Performance.
+
+YOUR FIRST FLIGHT
+
+Connect a radio in USB joystick mode. Move a stick with the game focused,
+choose Radio setup, lower throttle, center the other sticks and follow
+the eight calibration prompts. Verify directions and save. Press Start
+flight at idle. The loaded five-inch hovers near 33% throttle in still air.
+The radio always uses acro. Neutral sticks stop rotation and hold the bank.
+
+For a keyboard start, choose Keyboard in Flight settings or unplug the
+radio. Assisted flight starts hovering. Hold W or S to climb or descend.
+Use arrows for pitch and roll, A and D for yaw. Reverse pitch to slow
+down. In keyboard acro, W and S adjust the throttle.
+
+FIND A LINE
+
+Choose a site, then use Launch to choose your starting point. Watch 5″
+line shows an example with a simulated pilot. Start flight lets you
+practice freely with your selected drone for as long as you want.
+
+Detroit     Motor Works      Cross between two factories on Bridge deck.
+Charleroi   Sambre Stack     Launch at Spillway and dive the open center.
+Ibiza       Mar Azul         Thread the lobby or curve around the stage.
+Sierra      Sierra Works     Take Power hall to the open turbine ring.
+Packard     Packard Plant    Fly under the bridge or start on Viaduct.
+
+The Packard map uses a 2017 USGS lidar survey of Detroit. The other four
+sites are fictional. The flight lines and artwork are original.
+Wind is adjustable.
+The flight radius is 140 m and the ceiling is 110 m above ground.
+Ground and flat roof landings are recoverable even with God mode off.
+Water is a practice surface. Some thin trim and vegetation are decorative.
+
+PRACTICE CONTROLS
+
+G             God mode, on by default. Press G after a crash to continue.
+B then F      Mark your approach, then return at the same speed and angle.
+              F starts a fresh replay. The marker lasts one flight.
+T             Retry from three seconds earlier.
+V             Review up to the last 60 seconds. Save before restarting.
+R             Start a fresh flight at the selected launch.
+Space / Esc   Pause or resume. Losing window focus pauses play.
+H / I / M     Toggle the HUD, stick display or motor sound.
+
+Export WebM records a silent, clean view in real time at the selected
+speed. Keep the tab active and the window size constant. Flight CSV
+exports simulated 60 Hz stick inputs, target and actual rotation, position,
+velocity and normalized motor speeds. Positive inputs mean right roll,
+forward pitch and right yaw. World coordinates use metres, Y up, -Z north.
+
+The default is the loaded 750 g 5″ Bando Thrasher with power-dependent
+drag. Pick Classic 0.3 in Flight settings on this size for the original
+solver. Try Cinematic under Acro rates for slower rotation. Restart the
+flight for a mass, device or physics change. Other sizes use scaled
+estimates. This is a practice game and real quads will respond differently.
+
+Browser profiles and file locations may keep different settings. A new
+copy can require radio calibration again. All included asset and library
+notices are in Credits and THIRD-PARTY.txt.

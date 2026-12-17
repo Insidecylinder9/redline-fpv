@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedLine FPV • Bando Practice 1.0</title>
+<style>/* style */</style></head>
+<body class="home">
+<canvas id="scene"></canvas>
+<section id="lobby">
+  <canvas id="craft"></canvas>
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 52 39"><path d="M0 37 14 17h11L11 37zM10 12l7-10h34L36 24h-7l5 13H22l-6-16 6-8h9l1-1z" fill="currentColor"/></svg>RedLine <em>FPV</em></div>
+    <nav>
+      <button class="light" id="setup"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="4"/><circle cx="7.5" cy="14" r="2.4"/><circle cx="16.5" cy="14" r="2.4"/><path d="M12 2v5M5 4v3m14-3v3"/></svg><span id="connect">Radio setup</span></button>
+      <button class="light icon" id="sound" title="Toggle sound" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+      <button class="light icon" id="full" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <div class="eyebrow"><i></i><span id="location"></span></div>
+    <h1 id="siteName"></h1>
+    <div id="spots" role="group" aria-label="Bando locations">
+      <button data-spot="detroit">Detroit</button>
+      <button data-spot="tower">Charleroi</button>
+      <button data-spot="hotel">Ibiza</button>
+      <button data-spot="works">Sierra</button>
+      <button data-spot="packard">Packard</button>
+    </div>
+    <p id="info"></p>
+    <div class="options">
+      <div id="launchPoint"><span>Launch</span><select id="spawn" aria-label="Launch point"><option value="yard">Silo yard</option><option value="hall">Power hall</option><option value="tower">Tower gap</option><option value="gallery">Skybridge</option></select></div>
+      <button class="godButton" id="god" aria-pressed="true" title="Toggle God mode (G)"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6z"/><path d="m8 12 3 3 5-6"/></svg>God mode <span>On</span></button>
+    </div>
+    <div class="launch">
+      <button class="primary" id="fly">Start flight <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <button class="light" id="tune"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.2"/><circle cx="14" cy="17" r="2.2"/></svg>Flight settings</button>
+    </div>
+  </main>
+  <aside id="fleet">
+    <div class="spec"><b id="frameName">BANDO THRASHER</b><span id="massLabel"></span></div>
+    <div id="sizes" role="group" aria-label="Drone size">
+      <button data-frame="micro">3.5″ <span>Pocket</span></button>
+      <button data-frame="five">5″ <span>Thrasher</span></button>
+      <button data-frame="heavy">7.5″ <span>Long range</span></button>
+    </div>
+  </aside>
+  <footer><span id="inputState"></span><button id="demo">▶ &nbsp; Watch flight</button><button id="keys">Controls</button><button id="credits">Credits</button><span class="version">BANDO PRACTICE &nbsp; 1.0</span></footer>
+</section>
+<div id="loading"><strong>RedLine <em>FPV</em></strong><span id="progress">Loading bando…</span></div>
+<section id="hud" hidden>
+  <div class="osd" id="topLeft"></div>
+  <div class="osd" id="topRight"></div><div id="cross"></div>
+  <div class="osd" id="stats"></div><div class="osd" id="hint"></div>
+</section>
+<canvas id="sticks" hidden></canvas>
+<div id="notice" hidden></div>
+<section class="overlay" id="stop" hidden>
+  <div class="window small">
+    <div class="eyebrow" id="phase"></div>
+    <h2 id="headline">Paused</h2><p id="message"></p>
+    <button class="primary" id="resume">Resume</button>
+    <button id="pauseGod" class="godButton" aria-pressed="true">God mode <span>On</span><kbd>G</kbd></button>
+    <button id="retry">Retry last line <kbd>T</kbd></button>
+    <button id="review">Replay flight <kbd>V</kbd></button>
+    <button id="returnLine">Return to marker <kbd>F</kbd></button>
+    <button id="reset">New flight <kbd>R</kbd></button>
+    <button id="pauseTune">Flight settings</button>
+    <button id="leave">Back to hangar</button>
+  </div>
+</section>
+<section id="player" hidden>
+  <div class="playerbar">
+    <button id="play">Pause</button><span id="time"></span>
+    <input id="seek" type="range" value="0" min="0" step=".01" aria-label="Playback position">
+    <select id="speed" aria-label="Playback speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1× speed</option></select>
+    <select id="lens" aria-label="Replay camera"><option value="smooth">Stabilized</option><option value="fpv">Raw FPV</option><option value="follow">Chase</option></select>
+    <button id="csv">Flight CSV</button><button id="save" class="primary">Export WebM</button>
+    <button id="exit">Back</button>
+  </div>
+</section>
+<section class="overlay" id="settings" hidden>
+  <div class="window">
+    <div class="eyebrow">RedLine FPV &nbsp; / &nbsp; SETUP</div>
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div id="tabs"><button data-tab="radio">USB radio</button><button data-tab="flight">Flight</button><button data-tab="controls">Controls</button></div>
+    <article id="radio"><div id="radioSetup"></div></article>
+    <article id="flight">
+      <label>Input device<select id="input"><option value="auto">Prefer calibrated radio</option><option value="keyboard">Keyboard</option><option value="usb">USB radio only</option></select></label>
+      <label>Physics<select id="solver"><option value="load">Rotor drag · 1.0</option><option value="classic">Classic · 0.3</option></select></label>
+      <p class="modelNote" id="modelNote"></p>
+      <label>Acro rates<select id="profile"><option value="precision">Precision · 458°/s</option><option value="cinema">Cinematic · 243°/s</option><option value="agile">Agile · 660°/s</option></select></label>
+      <label>Takeoff mass <output id="massOut"></output><input type="range" id="mass" min="550" max="950" step="1"></label>
+      <label>Keyboard control<select id="assist"><option value="assist">Assisted</option><option value="acro">Acro</option></select></label>
+      <label>Tilt offset <output id="tiltOut"></output><input type="range" id="tilt" min="-10" max="25" step="1"></label>
+      <label>Horizontal field of view <output id="fovOut"></output><input type="range" id="fov" min="80" max="135" step="1"></label>
+      <label>Rate scale <output id="ratesOut"></output><input type="range" id="rates" min="30" max="100" step="5"></label>
+      <label>Crosswind <output id="windOut"></output><input type="range" id="wind" min="0" max="9" step=".5"></label>
+      <label>Render resolution<select id="quality"><option value="0.7">Performance · 70%</option><option value="1">Native · 100%</option><option value="1.25">High · 125%</option></select></label>
+      <p id="actual"></p>
+      <button id="defaults">Restore flight defaults</button>
+    </article>
+    <article id="controls">
+      <h3>USB radio · Acro</h3>
+      <p>Use USB joystick mode and calibrate in the USB radio tab. Start with low throttle. <span id="hoverTip">Lift off smoothly past 33%.</span> Centering the sticks stops rotation and keeps your bank angle.</p>
+      <h3>Keyboard · Mode 2</h3>
+      <dl><dt>W / S</dt><dd>Climb / descend</dd><dt>A / D</dt><dd>Yaw left / right</dd><dt>↑ / ↓</dt><dd>Pitch forward / back</dd><dt>← / →</dt><dd>Roll left / right</dd></dl>
+      <p>Assisted mode starts in a hover, levels on release and controls vertical speed. Use opposite pitch to brake. Keyboard acro uses W and S to adjust throttle.</p>
+      <h3>Crashes and recovery</h3>
+      <p>Touch down at any speed and lift off again. God mode lets you bounce off obstacles and keep flying. If a hit pauses the flight, press G to recover in place.</p>
+      <h3>Practice a line</h3>
+      <p>Press B to mark an approach. Press F to repeat it with the same speed, angle and motor state. The marker lasts until you start a new flight. Returning to it clears the replay.</p>
+      <p>Review your last minute with V. Flight CSV saves simulated stick inputs, requested and measured body rates, position and velocity at 60 Hz.</p>
+      <h3>During flight</h3>
+      <dl><dt>G</dt><dd>Toggle God mode</dd><dt>Space / Esc</dt><dd>Pause or resume</dd><dt>I</dt><dd>Toggle stick display</dd><dt>H / M</dt><dd>Toggle display / audio</dd><dt>T</dt><dd>Retry 3 seconds earlier</dd><dt>V</dt><dd>Review the last 60 seconds</dd><dt>R</dt><dd>Restart and clear replay</dd></dl>
+    </article>
+    <article id="notices">
+      <h3 class="productName">RedLine FPV 1.0</h3>
+      <p>Packard Plant uses public-domain <a id="surveySource" target="_blank" rel="noopener noreferrer">USGS 3DEP lidar data</a> from 2017. Interiors, artwork and flight paths are game designs.</p>
+      <p>Motor Works, Sambre Stack and Mar Azul draw on historical sites in Detroit, Charleroi and Ibiza. Sierra Works is fictional. All graffiti is drawn for the game.</p>
+      <h3>Credits & licenses</h3><pre><!-- notices --></pre>
+    </article>
+    <button class="primary" id="done">Done</button>
+  </div>
+</section>
+<script>/* script */</script>
+</body></html>

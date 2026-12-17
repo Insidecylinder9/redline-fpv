@@ -1,0 +1,12 @@
+RedLine FPV 1.0 | Five locations
+
+Packard Plant is an interpretation of public-domain U.S. Geological Survey
+3DEP data from 2017. Roof outlines provide the scale. The interiors, gaps
+and painted details are original game scenery.
+https://catalog.data.gov/dataset/lidar-point-cloud-usgs-national-map-3dep-downloadable-data-collection
+
+Additional surface and software credits appear in THIRD-PARTY.txt.
+
+RedLine FPV uses Unreal® Engine. Unreal® is a trademark or registered
+trademark of Epic Games, Inc. in the United States of America and elsewhere.
+Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.

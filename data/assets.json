@@ -1,0 +1,110 @@
+[
+  {
+    "id": "sky",
+    "slug": "kloppenheim_06_puresky",
+    "path": "assets/sky.jpg",
+    "url": "https://polyhaven.com/a/kloppenheim_06_puresky",
+    "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloppenheim_06_puresky.jpg",
+    "license": "CC0-1.0",
+    "sha256": "4084ddd6c57d76e05ac7de9f563077aabd77d07f6b03593d0930a3fc515494b4"
+  },
+  {
+    "id": "scrub",
+    "slug": "aerial_grass_rock",
+    "path": "assets/scrub.jpg",
+    "url": "https://polyhaven.com/a/aerial_grass_rock",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_diff_2k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "1a2ddfa4652adbe00447b940c40019d46f4b88245bc1b341cdf622c2110b7bc5"
+  },
+  {
+    "id": "apron",
+    "slug": "aerial_asphalt_01",
+    "path": "assets/apron.jpg",
+    "url": "https://polyhaven.com/a/aerial_asphalt_01",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_asphalt_01/aerial_asphalt_01_diff_2k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "a85ce28b8e6ed90acb0234832969b27f5b73fe055a0d5b94f34fc2943d319fb5"
+  },
+  {
+    "id": "metal",
+    "slug": "worn_corrugated_iron",
+    "path": "assets/metal.jpg",
+    "url": "https://polyhaven.com/a/worn_corrugated_iron",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_corrugated_iron/worn_corrugated_iron_diff_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "8980bec97815510c828cb6b3d840c05345eb44212e34c212c39ec54c0abecaa3"
+  },
+  {
+    "id": "rock",
+    "slug": "rocky_terrain_02",
+    "path": "assets/rock.jpg",
+    "url": "https://polyhaven.com/a/rocky_terrain_02",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_terrain_02/rocky_terrain_02_diff_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "d570c10b1d5302f4fde9e0e94f4cbab0d5e112fc3fe2b3b91c38a98bd3ddaf4b"
+  },
+  {
+    "id": "concrete",
+    "slug": "concrete_wall_009",
+    "path": "assets/concrete.jpg",
+    "url": "https://polyhaven.com/a/concrete_wall_009",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_009/concrete_wall_009_diff_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "59811fad71658323462287b072eef22ebb857c13bba63eeff34842a4d4dba8fe"
+  },
+  {
+    "id": "floor",
+    "slug": "hangar_concrete_floor",
+    "path": "assets/floor.jpg",
+    "url": "https://polyhaven.com/a/hangar_concrete_floor",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/hangar_concrete_floor/hangar_concrete_floor_diff_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "8c365cc65bc3026045c4e3ecba9642cbe0bee1cf705edafe4a8fed5b78c08a4d"
+  },
+  {
+    "id": "brick",
+    "slug": "factory_brick",
+    "path": "assets/brick.jpg",
+    "url": "https://polyhaven.com/a/factory_brick",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/factory_brick/factory_brick_diff_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "3de1dbf92a786ce7785bac87447961f496404cb4f76dc80510f6e967e6577e6a"
+  },
+  {
+    "id": "rust",
+    "slug": "rusty_corrugated_iron",
+    "path": "assets/rust.jpg",
+    "url": "https://polyhaven.com/a/rusty_corrugated_iron",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_corrugated_iron/rusty_corrugated_iron_diff_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "2525deb17323eefe39e8a90c6384033e31832b6aa9736bea27f81f4148508087"
+  },
+  {
+    "id": "broken",
+    "slug": "rebar_reinforced_concrete",
+    "path": "assets/broken.jpg",
+    "url": "https://polyhaven.com/a/rebar_reinforced_concrete",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rebar_reinforced_concrete/rebar_reinforced_concrete_diff_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "39a27ee0809f370d321b6d6b01580c048aadf049b9db1fd3ec400d3342779be6"
+  },
+  {
+    "id": "crack",
+    "slug": "cracked_concrete_wall",
+    "path": "assets/crack.jpg",
+    "url": "https://polyhaven.com/a/cracked_concrete_wall",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cracked_concrete_wall/cracked_concrete_wall_diff_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "f910cbaff5a0fbd778a8c41947ac826f2313e70e9b4077bc39221a417fa8d5b4"
+  },
+  {
+    "id": "grit",
+    "slug": "worn_asphalt",
+    "path": "assets/grit.jpg",
+    "url": "https://polyhaven.com/a/worn_asphalt",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_diff_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "3bf71ad290730092ad2aee85e246b2e43318bc1f32261826ba91250e815b5f72"
+  }
+]

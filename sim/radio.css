@@ -1,0 +1,119 @@
+#radioSetup {
+  --rc-orange: #ff602c;
+  --rc-line: #3e4248;
+  min-width: 0;
+  color: #f6f2e7;
+  font: 500 15px/1.3 barlow, sans-serif;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+#radioSetup [hidden] { display: none !important; }
+#radioSetup .rc-status {
+  font: 500 12px/1.4 ibm-plex-mono, monospace;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #ff8b63;
+}
+#radioSetup .rc-instruction { font: 800 23px/1.1 barlow-condensed, sans-serif; }
+#radioSetup .rc-info { color: #bec2c9; font-size: 14px; }
+#radioSetup .rc-devices {
+  box-sizing: border-box;
+  border: 1px solid var(--rc-line);
+  color: inherit;
+  background: #15191f;
+  width: 100%;
+  min-width: 0;
+  border-radius: 5px;
+  font: 500 14px/1.3 barlow, sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 9px 8px;
+}
+#radioSetup .rc-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+#radioSetup .rc-actions:has(button:not([hidden])) { margin-top: 2px; }
+#radioSetup .rc-actions:not(:has(button:not([hidden]))) { display: none; }
+#radioSetup .rc-actions button {
+  font: 700 14px/1 barlow, sans-serif;
+  background: var(--rc-orange);
+  color: #15191f;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  padding: 11px 15px;
+  cursor: pointer;
+}
+#radioSetup .rc-actions .rc-cancel {
+  background: transparent;
+  border-color: var(--rc-line);
+  color: inherit;
+}
+#radioSetup .rc-actions button:hover { filter: brightness(1.15); }
+#radioSetup .rc-actions button:disabled { opacity: .5; cursor: default; }
+#radioSetup :focus-visible { outline: 2px solid #ff8b63; outline-offset: 2px; }
+#radioSetup .rc-meters { display: grid; gap: 7px; }
+#radioSetup .rc-raw {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px 13px;
+  padding: 4px 2px 4px 0;
+}
+#radioSetup .rc-raw span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11px/1 ibm-plex-mono, monospace;
+  color: #b5bac2;
+}
+#radioSetup .rc-raw b {
+  flex: 1;
+  background: var(--rc-line);
+  height: 4px;
+  position: relative;
+}
+#radioSetup .rc-raw i {
+  position: absolute;
+  background: var(--rc-orange);
+  width: 4px;
+  height: 10px;
+  top: -3px;
+  margin-left: -2px;
+}
+#radioSetup .rc-channel {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  grid-template-columns: 68px 24px minmax(0, 1fr) 48px;
+}
+#radioSetup .rc-channel span { text-transform: capitalize; }
+#radioSetup .rc-channel small,
+#radioSetup .rc-channel output { font: 500 12px/1 ibm-plex-mono, monospace; }
+#radioSetup .rc-channel small { color: #aeb4bf; }
+#radioSetup .rc-channel output { text-align: right; }
+#radioSetup .rc-channel div,
+#radioSetup .rc-progress {
+  position: relative;
+  height: 6px;
+  background: var(--rc-line);
+  border-radius: 2px;
+}
+#radioSetup .rc-channel:not(:first-child) div::after {
+  position: absolute;
+  content: '';
+  left: 50%;
+  top: -2px;
+  width: 1px;
+  height: 10px;
+  background: currentColor;
+}
+#radioSetup .rc-channel i,
+#radioSetup .rc-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  position: absolute;
+  background: var(--rc-orange);
+  border-radius: 2px;
+}

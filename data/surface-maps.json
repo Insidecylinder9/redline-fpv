@@ -1,0 +1,146 @@
+[
+  {
+    "id": "apron_nor_gl",
+    "path": "assets/apron_nor_gl.jpg",
+    "slug": "aerial_asphalt_01",
+    "url": "https://polyhaven.com/a/aerial_asphalt_01",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_asphalt_01/aerial_asphalt_01_nor_gl_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "7a58cb4460f75b66359b8e19bc92585554a79c2b0009e2b9e21eccac0a58d3f6"
+  },
+  {
+    "id": "apron_arm",
+    "path": "assets/apron_arm.jpg",
+    "slug": "aerial_asphalt_01",
+    "url": "https://polyhaven.com/a/aerial_asphalt_01",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_asphalt_01/aerial_asphalt_01_arm_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "95eb82c215b9a3e24cc637a7f1ad514a45d6e188d2c121f5a38315ddff03fbf6"
+  },
+  {
+    "id": "metal_nor_gl",
+    "path": "assets/metal_nor_gl.jpg",
+    "slug": "worn_corrugated_iron",
+    "url": "https://polyhaven.com/a/worn_corrugated_iron",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_corrugated_iron/worn_corrugated_iron_nor_gl_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "e3972aa29ba1443f44f51a0fd5e5ca178cdbaf0b24b1af93d9e71c7b81c34d95"
+  },
+  {
+    "id": "metal_arm",
+    "path": "assets/metal_arm.jpg",
+    "slug": "worn_corrugated_iron",
+    "url": "https://polyhaven.com/a/worn_corrugated_iron",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_corrugated_iron/worn_corrugated_iron_arm_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "f5225e41ed4d810a11d4660a8d0c81443eb522fab9db1bfb19079b29d4b5b5c7"
+  },
+  {
+    "id": "concrete_nor_gl",
+    "path": "assets/concrete_nor_gl.jpg",
+    "slug": "concrete_wall_009",
+    "url": "https://polyhaven.com/a/concrete_wall_009",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_009/concrete_wall_009_nor_gl_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "0caa2f8681b5c81de775d32deb6ad0644e9f943015faf42e1e7cccfbd6c5c04f"
+  },
+  {
+    "id": "concrete_arm",
+    "path": "assets/concrete_arm.jpg",
+    "slug": "concrete_wall_009",
+    "url": "https://polyhaven.com/a/concrete_wall_009",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_009/concrete_wall_009_arm_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "e8c5155a2bd11734143b659b727304ed3a5afaae9e82f379dfc0833728d5fbc4"
+  },
+  {
+    "id": "floor_nor_gl",
+    "path": "assets/floor_nor_gl.jpg",
+    "slug": "hangar_concrete_floor",
+    "url": "https://polyhaven.com/a/hangar_concrete_floor",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/hangar_concrete_floor/hangar_concrete_floor_nor_gl_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "b1fc3146e62c5d5cd7859eb0d8174480e1ea87c80c92ba4364229547d1f8dda7"
+  },
+  {
+    "id": "floor_arm",
+    "path": "assets/floor_arm.jpg",
+    "slug": "hangar_concrete_floor",
+    "url": "https://polyhaven.com/a/hangar_concrete_floor",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/hangar_concrete_floor/hangar_concrete_floor_arm_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "1ab24eea5a341ee35e19e766600b75bf06ddd03f2dc4d76633795c5a6b10a660"
+  },
+  {
+    "id": "brick_nor_gl",
+    "path": "assets/brick_nor_gl.jpg",
+    "slug": "factory_brick",
+    "url": "https://polyhaven.com/a/factory_brick",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/factory_brick/factory_brick_nor_gl_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "7bb81d1b359f260094faa6afc31454602a912b3aa7d8c08842680459ed3029fc"
+  },
+  {
+    "id": "brick_arm",
+    "path": "assets/brick_arm.jpg",
+    "slug": "factory_brick",
+    "url": "https://polyhaven.com/a/factory_brick",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/factory_brick/factory_brick_arm_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "a54aff48cfb29e3dd567608b0e16dd3d9b8610568fc8db98205dcabf96e229f9"
+  },
+  {
+    "id": "rust_nor_gl",
+    "path": "assets/rust_nor_gl.jpg",
+    "slug": "rusty_corrugated_iron",
+    "url": "https://polyhaven.com/a/rusty_corrugated_iron",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_corrugated_iron/rusty_corrugated_iron_nor_gl_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "09f015ab44ff5e5a2f8e3f4718f2848df9eaa1ce42f184d361a5b902f200a216"
+  },
+  {
+    "id": "rust_arm",
+    "path": "assets/rust_arm.jpg",
+    "slug": "rusty_corrugated_iron",
+    "url": "https://polyhaven.com/a/rusty_corrugated_iron",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_corrugated_iron/rusty_corrugated_iron_arm_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "ae6da49b59bfe3e3eba5dd4c738a5f82e190c562e582f6680e89e0b1dc9c4674"
+  },
+  {
+    "id": "crack_nor_gl",
+    "path": "assets/crack_nor_gl.jpg",
+    "slug": "cracked_concrete_wall",
+    "url": "https://polyhaven.com/a/cracked_concrete_wall",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cracked_concrete_wall/cracked_concrete_wall_nor_gl_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "d247bdc21f3d37eb514d058aaa3c2193a6955d12191d1190cedf5285985f8604"
+  },
+  {
+    "id": "crack_arm",
+    "path": "assets/crack_arm.jpg",
+    "slug": "cracked_concrete_wall",
+    "url": "https://polyhaven.com/a/cracked_concrete_wall",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cracked_concrete_wall/cracked_concrete_wall_arm_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "7f0fb8ffd9bd4cba8bae0ae168fa78b0ead2902a0ed51bf0a831113d61b8f8ca"
+  },
+  {
+    "id": "grit_nor_gl",
+    "path": "assets/grit_nor_gl.jpg",
+    "slug": "worn_asphalt",
+    "url": "https://polyhaven.com/a/worn_asphalt",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_nor_gl_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "5f835d192dac296674229a763553f356f5e206bb7f6d812bca5b0f38fc5302a4"
+  },
+  {
+    "id": "grit_arm",
+    "path": "assets/grit_arm.jpg",
+    "slug": "worn_asphalt",
+    "url": "https://polyhaven.com/a/worn_asphalt",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_asphalt/worn_asphalt_arm_1k.jpg",
+    "license": "CC0-1.0",
+    "sha256": "df8f97e3739be52933907f92527c79aac7c3d0e6f7c76fa0ce709815bfd0fe51"
+  }
+]

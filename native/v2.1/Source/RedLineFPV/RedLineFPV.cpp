@@ -1,0 +1,789 @@
+#include "RedLineFPV.h"
+#include "RotorRadio.h"
+#include "Camera/CameraComponent.h"
+#include "Dom/JsonObject.h"
+#include "Dom/JsonValue.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/ExponentialHeightFogComponent.h"
+#include "Components/SkyLightComponent.h"
+#include "Engine/Canvas.h"
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+#include "InputCoreTypes.h"
+#include "Kismet/GameplayStatics.h"
+#include "Math/RotationMatrix.h"
+#include "Misc/App.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "Scalability.h"
+#include "UnrealClient.h"
+#include "HAL/PlatformMisc.h"
+#include "Misc/FileHelper.h"
+#include "HAL/FileManager.h"
+#include "Misc/Paths.h"
+#include "Misc/PackageName.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Slate/SceneViewport.h"
+#include <deque>
+
+IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, RedLineFPV, "RedLineFPV");
+
+namespace RedLineFPV
+{
+    constexpr const TCHAR* Spots[] = {TEXT("grigny")};
+    constexpr const TCHAR* Titles[] = {TEXT("LA ROTONDE")};
+    constexpr const TCHAR* QualityNames[] = {TEXT("LOW LATENCY"),TEXT("BALANCED"),TEXT("CINEMATIC")};
+    constexpr const TCHAR* LightingNames[]={TEXT("Original"),TEXT("Midday"),TEXT("Late sun")};
+    constexpr const TCHAR* Places[]={TEXT("BADAN DEPOT    /    GRIGNY, FRANCE")};
+    struct FSunStudy
+    {
+        int32 Look=0;
+        FRotator SunRotation=FRotator::ZeroRotator;
+        float SunLux=0,SunK=0,SunAngle=0,Haze=0,Fill=0;
+        void Set(UWorld* World,int32 Preset)
+        {
+            TArray<AActor*> Actors;
+            UGameplayStatics::GetAllActorsWithTag(World,FName(TEXT("RedLineFPVEnvironment")),Actors);
+            USkyLightComponent* Sky=nullptr;
+            for(auto* Actor:Actors)
+            {
+                if(auto* Sun=Actor->FindComponentByClass<UDirectionalLightComponent>())
+                {
+                    if(!Look)
+                    {
+                        SunRotation=Actor->GetActorRotation();
+                        SunLux=Sun->Intensity;SunK=Sun->Temperature;SunAngle=Sun->LightSourceAngle;
+                    }
+                    FRotator Rotation=SunRotation;
+                    if(Preset==1){Rotation.Pitch=-62.;Rotation.Yaw+=36.;}
+                    if(Preset==2){Rotation.Pitch=-11.;Rotation.Yaw-=52.;}
+                    Actor->SetActorRotation(Rotation);
+                    Sun->SetIntensity(Preset==0?SunLux:(Preset==1?88000.f:23500.f));
+                    Sun->SetTemperature(Preset==0?SunK:(Preset==1?5900.f:4220.f));
+                    Sun->SetLightSourceAngle(Preset==0?SunAngle:(Preset==1?.61f:1.32f));
+                }
+                else if(auto* Fog=Actor->FindComponentByClass<UExponentialHeightFogComponent>())
+                {
+                    if(!Look) Haze=Fog->FogDensity;
+                    Fog->SetFogDensity(Haze*(Preset==0?1.f:(Preset==1?.64f:1.28f)));
+                }
+                else if(auto* FoundSky=Actor->FindComponentByClass<USkyLightComponent>())Sky=FoundSky;
+            }
+            if(Sky)
+            {
+                if(!Look) Fill=Sky->Intensity;
+                Sky->SetIntensity(Fill*(Preset==0?1.f:(Preset==1?.95f:1.38f)));
+                Sky->RecaptureSky();
+            }
+            Look=Preset;
+        }
+        void Cycle(UWorld* World){Set(World,(Look+1)%3);}
+    };
+    int32 Detail=2;
+    void ApplyDetail()
+    {
+        // Leave the editor's own viewport settings alone during PIE.
+        if (GIsEditor) return;
+        Scalability::FQualityLevels Q=Scalability::GetQualityLevels();
+        Q.SetFromSingleQualityLevel(Detail+1);
+        Q.TextureQuality=3;
+        Q.ViewDistanceQuality=3;
+        Q.ResolutionQuality=Detail==0?71.f:(Detail==1?83.f:100.f);
+        Scalability::SetQualityLevels(Q);
+    }
+    constexpr const TCHAR* Builds[] = { TEXT("3.5\"  POCKET"), TEXT("5\"  BANDO THRASHER"), TEXT("7.5\"  LONG RANGE") };
+    constexpr const TCHAR* Profiles[] = { TEXT("PRECISION"), TEXT("CINEMATIC"), TEXT("AGILE") };
+    constexpr const TCHAR* Prompts[] = { TEXT("Throttle low, other sticks centered"),TEXT("Full throttle"),TEXT("Minimum throttle"),
+        TEXT("Roll right"),TEXT("Roll left"),TEXT("Pitch forward"),TEXT("Pitch back"),TEXT("Yaw right"),TEXT("Yaw left"),
+        TEXT("Throttle low, other sticks centered") };
+    FVector Position(const rl::Vec3& V) { return FVector(-100.*V[2], 100.*V[0], 100.*V[1]); }
+    FQuat Attitude(const rl::Flight& Sim)
+    {
+        const auto& Q = Sim.q;
+        return FQuat(Q[2],-Q[0],-Q[1],Q[3]) * FQuat(FVector::RightVector,-Sim.tilt()*rl::DegreesToRadians);
+    }
+    struct FPad
+    {
+        FString Name;
+        rl::Vec3 Point{};
+        double Yaw=0, Deck=0;
+    };
+    template <size_t N> bool ReadValues(const TSharedPtr<FJsonObject>& Obj, const TCHAR* Key, std::array<double,N>& Out)
+    {
+        const TArray<TSharedPtr<FJsonValue>>* Values=nullptr;
+        if (!Obj->TryGetArrayField(Key,Values) || Values->Num()!=static_cast<int32>(N)) return false;
+        for (int32 J=0; J<Values->Num(); ++J) if(!(*Values)[J]->TryGetNumber(Out[J])) return false;
+        return true;
+    }
+}
+
+struct FRedLineFPVState
+{
+    rl::Flight Sim, Marker;
+    FRotorRadio Radio;
+    RedLineFPV::FSunStudy Light;
+    float FrameMs=0;
+    int32 TestSun=0;
+    bool bProof=false;
+    bool bProofMenu=false;
+    double ProofStarted=0;
+    int32 ProofFrames=0;
+    bool bRequested=false;
+    std::vector<rl::Solid> Solids;
+    std::deque<rl::Flight> Memory;
+    TArray<RedLineFPV::FPad> Pads;
+    int32 MapIndex=0, Pad=0;
+    bool bPaused=true,bPlaying=false,bMarked=false,bReplay=false,bOverlay=true,bValid=false;
+    bool bNeedsIdle=false, bExitPrompt=false, bKeyboardSelected=false;
+    float ViewAngle=103.f;
+    struct FControl
+    {
+        FKey Action;
+        float X,Y,W,H;
+        bool Over(float A,float B) const { return A>=X&&A<X+W&&B>=Y&&B<Y+H; }
+    };
+    mutable TArray<FControl> Controls;
+    int32 MenuTick=0;
+    double TimeDebt=0, ReplayAt=0, ReplayRate=1, NextDetection=0;
+    FString Notice;
+    double Until=0;
+    void Tell(const FString& Message)
+    {
+        Notice=Message;
+        Until=FPlatformTime::Seconds()+3.3;
+    }
+    bool Load(const FString& MapName)
+    {
+        int32 Found=INDEX_NONE;
+        for(int32 I=0;I<UE_ARRAY_COUNT(RedLineFPV::Spots);++I) if(MapName.Equals(RedLineFPV::Spots[I],ESearchCase::IgnoreCase)) Found=I;
+        if (Found==INDEX_NONE) return false;
+        MapIndex=Found;
+        const FString File=FPaths::ProjectContentDir()/TEXT("FlightData")/(MapName.ToLower()+TEXT(".json"));
+        FString Json;
+        if(!FFileHelper::LoadFileToString(Json,*File)) return false;
+        TSharedPtr<FJsonObject> Root;
+        const auto Reader=TJsonReaderFactory<>::Create(Json);
+        if(!FJsonSerializer::Deserialize(Reader,Root)||!Root.IsValid())return false;
+        const TArray<TSharedPtr<FJsonValue>>* Rows=nullptr;
+        if(!Root->TryGetArrayField(TEXT("launches"),Rows)) return false;
+        for (const auto& Entry:*Rows)
+        {
+            const auto& Obj=Entry->AsObject();
+            RedLineFPV::FPad P;
+            if(!Obj || !Obj->TryGetStringField(TEXT("name"),P.Name) || !RedLineFPV::ReadValues(Obj,TEXT("point"),P.Point)
+                || !Obj->TryGetNumberField(TEXT("yaw"),P.Yaw) || !Obj->TryGetNumberField(TEXT("deck"),P.Deck))return false;
+            Pads.Add(P);
+        }
+        if(!Root->TryGetArrayField(TEXT("solids"),Rows))return false;
+        Solids.reserve(Rows->Num());
+        for (const auto& Entry:*Rows)
+        {
+            const auto& Obj=Entry->AsObject();
+            rl::Solid S;
+            if (!Obj || !Obj->TryGetNumberField(TEXT("x"),S.x)||!Obj->TryGetNumberField(TEXT("z"),S.z)
+                ||!Obj->TryGetNumberField(TEXT("rx"),S.rx)||!Obj->TryGetNumberField(TEXT("rz"),S.rz)
+                ||!Obj->TryGetNumberField(TEXT("y0"),S.y0)||!Obj->TryGetNumberField(TEXT("y1"),S.y1))return false;
+            Obj->TryGetBoolField(TEXT("round"),S.round);
+            S.oriented=Obj->HasField(TEXT("axes"));
+            if (S.oriented && (!Obj->TryGetNumberField(TEXT("y"),S.y) || !RedLineFPV::ReadValues(Obj,TEXT("axes"),S.axes)
+                || !RedLineFPV::ReadValues(Obj,TEXT("half"),S.half)))return false;
+            Solids.push_back(S);
+        }
+        TArray<uint8> Data;
+        const FString MeshFile=FPaths::ProjectContentDir()/TEXT("FlightData")/(MapName.ToLower()+TEXT(".tri"));
+        if(!FFileHelper::LoadFileToArray(Data,*MeshFile)||Data.IsEmpty()||Data.Num()%36!=0)return false;
+        if(!rl::loadScan(reinterpret_cast<const float*>(Data.GetData()),Data.Num()/sizeof(float)))return false;
+        UE_LOG(LogTemp,Display,TEXT("Grigny collision loaded %d faces"),Data.Num()/36);
+        return !Pads.IsEmpty();
+    }
+    void Reset()
+    {
+        const auto& P=Pads[Pad];
+        const auto Config=Sim.cfg;
+        Sim.reset(Config,P.Point,P.Yaw,P.Deck);
+        Memory.clear();Memory.push_back(Sim);
+        TimeDebt=0; bMarked=bPlaying=bReplay=false; bPaused=true;
+    }
+    void Restore(const rl::Flight& Sample,bool bClear)
+    {
+        const bool God=Sim.cfg.god;
+        Sim=Sample; Sim.setGod(God);
+        if(bClear){Memory.clear();Memory.push_back(Sim);}
+        bReplay=false;bPlaying=true;bPaused=false;TimeDebt=0;
+    }
+    bool CanStart()
+    {
+        if (Sim.cfg.usb && (!Radio.bReady || ((!bPlaying || bNeedsIdle) && Radio.Read().throttle>.10)))
+        {
+            Tell(Radio.bReady?TEXT("Lower throttle to continue"):TEXT("Connect the radio and calibrate with C"));
+            return false;
+        }
+        bNeedsIdle=false;
+        return true;
+    }
+    void Play()
+    {
+        if(Sim.crash){Tell(TEXT("Press G to recover or T to rewind"));return;}
+        if(!CanStart())return;
+        bPlaying=true; bPaused=false; bReplay=false; TimeDebt=0;
+    }
+    void Advance(double Delta, const rl::Sticks& Stick)
+    {
+        TimeDebt+=FMath::Clamp(Delta,0.,.08);
+        while(TimeDebt>=rl::Tick)
+        {
+            Sim.step(Stick,Solids);TimeDebt-=rl::Tick;
+            if(Sim.crash){bPaused=true;break;}
+            if(Sim.steps%8==0)
+            {
+                Memory.push_back(Sim);
+                if(Memory.size()>3601)Memory.pop_front();
+            }
+        }
+    }
+};
+
+ARedLineFPVMode::ARedLineFPVMode()
+{
+    DefaultPawnClass=ARedLineFPVPilot::StaticClass();
+    HUDClass=ARedLineFPVHUD::StaticClass();
+}
+ARedLineFPVPilot::ARedLineFPVPilot()
+{
+    PrimaryActorTick.bCanEverTick=true;
+    Camera=CreateDefaultSubobject<UCameraComponent>(TEXT("PilotCamera"));
+    SetRootComponent(Camera);
+    Camera->bUsePawnControlRotation=false;
+    Camera->bConstrainAspectRatio=false;
+    Camera->SetFieldOfView(103.f);
+    bUseControllerRotationYaw=false;
+    bUseControllerRotationPitch=false;
+    bUseControllerRotationRoll=false;
+}
+void ARedLineFPVPilot::BeginPlay()
+{
+    Super::BeginPlay();
+    Pilot=MakeShared<FRedLineFPVState>();
+    Pilot->bValid=Pilot->Load(UGameplayStatics::GetCurrentLevelName(this,true));
+    if(Pilot->bValid)
+    {
+        Pilot->bProof=FParse::Param(FCommandLine::Get(),TEXT("RedLineProof")) && !GIsEditor;
+        Pilot->bProofMenu=Pilot->bProof&&FParse::Param(FCommandLine::Get(),TEXT("RedLineMenuTest"));
+        if(Pilot->bProof)
+        {
+            Pilot->ProofStarted=FPlatformTime::Seconds();
+            RedLineFPV::Detail=2;
+        }
+        else Pilot->Radio.Poll();
+        RedLineFPV::ApplyDetail();
+        Pilot->Sim.cfg.usb=Pilot->Radio.bReady;
+        Pilot->Reset();
+        SetActorLocationAndRotation(RedLineFPV::Position(Pilot->Sim.pos),RedLineFPV::Attitude(Pilot->Sim));
+        UE_LOG(LogTemp,Display,TEXT("RedLineFPV initialized with %d solids and %d launches"),static_cast<int32>(Pilot->Solids.size()),Pilot->Pads.Num());
+    }
+    else UE_LOG(LogTemp,Error,TEXT("RedLineFPV could not load flight geometry for the open level."));
+}
+void ARedLineFPVPilot::EndPlay(const EEndPlayReason::Type Reason)
+{
+    Pilot.Reset();
+    Super::EndPlay(Reason);
+}
+
+void ARedLineFPVPilot::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    auto* PC=Cast<APlayerController>(GetController());
+    if (!Pilot || !Pilot->bValid || !PC || !PC->IsLocalController())return;
+    auto& S=*Pilot;
+    auto& Config=S.Sim.cfg;
+    S.FrameMs=S.FrameMs>0 ? FMath::Lerp(S.FrameMs,DeltaSeconds*1000.f,.045f):DeltaSeconds*1000.f;
+    FKey Activated;
+    const auto Press=[&](const FKey& Key){return Activated==Key||(!S.bProof&&PC->WasInputKeyJustPressed(Key));};
+    const auto Axis=[PC](const FKey& Up,const FKey& Down){return double(PC->IsInputKeyDown(Up))-double(PC->IsInputKeyDown(Down));};
+    const double Now=FPlatformTime::Seconds();
+    if(S.bProof&&!S.bProofMenu)
+    {
+        static TArray<FString> Rows;
+        static int32 Frame=0, Warm=150;
+        if(Rows.IsEmpty())
+        {
+            if(!FFileHelper::LoadFileToStringArray(Rows,*(FPaths::ProjectSavedDir()/TEXT("poses.csv")))||Rows.Num()<1)
+            {
+                UE_LOG(LogTemp,Fatal,TEXT("Missing camera trace"));
+            }
+            Camera->SetFieldOfView(103.f);
+            UGameViewportClient::OnScreenshotCaptured().AddLambda([](int32 W,int32 H,const TArray<FColor>& Pixels)
+            {
+                const FString File=FPaths::ProjectSavedDir()/TEXT("Frames")/FString::Printf(TEXT("%04d.bgra"),Frame);
+                if(W!=1920||H!=1080||!FFileHelper::SaveArrayToFile(
+                    TArrayView<const uint8>(reinterpret_cast<const uint8*>(Pixels.GetData()),Pixels.Num()*sizeof(FColor)),*File))
+                {
+                    UE_LOG(LogTemp,Fatal,TEXT("Cannot write camera frame %d at %d x %d"),Frame,W,H);
+                }
+                ++Frame;
+                if(Frame<Rows.Num() && Rows[Frame].Left(1)!=Rows[Frame-1].Left(1))Warm=68;
+            });
+        }
+        if(Frame==Rows.Num())
+        {
+            UE_LOG(LogTemp,Display,TEXT("RedLine FPV reel complete %d"),Frame);
+            FPlatformMisc::RequestExit(false);
+            return;
+        }
+        if(FScreenshotRequest::IsScreenshotRequested()) return;
+        TArray<FString> Fields;
+        Rows[Frame].ParseIntoArray(Fields,TEXT(","),false);
+        auto V=[&](int32 N){return FCString::Atod(*Fields[N]);};
+        SetActorLocationAndRotation(FVector(V(1),V(2),V(3)),FQuat(V(4),V(5),V(6),V(7)));
+        if(Warm>0) {--Warm;return;}
+        FScreenshotRequest::RequestScreenshot(false);
+        return;
+    }
+    // Isolated offscreen UI regression. Only the explicit Pocket test polls the joystick. Never
+    // inject OS input in this test. Normal proof captures do not enter this path.
+    if(S.bProofMenu)
+    {
+        const int32 Test=S.MenuTick++;
+        if(Test==0)
+        {
+            IFileManager::Get().MakeDirectory(*(FPaths::ProjectSavedDir()/TEXT("MenuTest")),true);
+            UGameViewportClient::OnScreenshotCaptured().AddLambda([](int32 Width,int32 Height,const TArray<FColor>& Pixels)
+            {
+                static int32 Index=0;
+                const FString File=FPaths::ProjectSavedDir()/TEXT("MenuTest")/FString::Printf(TEXT("%02d.bgra"),Index++);
+                if(!FFileHelper::SaveArrayToFile(TArrayView<const uint8>(reinterpret_cast<const uint8*>(Pixels.GetData()),Pixels.Num()*sizeof(FColor)),*File))
+                    UE_LOG(LogTemp,Fatal,TEXT("Cannot save menu test output"));
+                UE_LOG(LogTemp,Display,TEXT("Menu frame %d x %d saved %s"),Width,Height,*File);
+            });
+        }
+        if(FParse::Param(FCommandLine::Get(),TEXT("RedLinePocketTest")))
+        {
+            if(Test<99)
+            {
+                S.Radio.Poll(Test%15==0);
+                if(!Config.usb&&S.Radio.bReady){Config.usb=true;S.Reset();}
+            }
+            if(Test==95)
+            {
+                const auto Live=S.Radio.Read();
+                UE_LOG(LogTemp,Display,TEXT("USB CHECK %s ready=%d throttle=%.3f roll=%.3f pitch=%.3f yaw=%.3f"),*S.Radio.Label(),
+                    int(S.Radio.bReady),Live.throttle,Live.roll,Live.pitch,Live.yaw);
+                if(S.Radio.bReady && S.Radio.Label()==TEXT("RadioMaster Pocket"))
+                {
+                    auto R=S.Radio;
+                    R.Raw={.00197,-.00002,-.99609,-1.,-1.,-.00002};
+                    const auto Rest=R.Read();
+                    R.Raw={.98434,1.,1.,-1.,-1.,-1.};
+                    const auto Positive=R.Read();
+                    R.Raw={-.99121,-1.,-.99609,-1.,-1.,.97552};
+                    const auto Negative=R.Read();
+                    const bool Pass=Rest.roll==0&&Rest.pitch==0&&Rest.yaw==0&&Rest.throttle==0&&Positive.roll>.99&&Positive.pitch>.99&&Positive.yaw>.99&&Positive.throttle>.99
+                        &&Negative.roll<-.99&&Negative.pitch<-.99&&Negative.yaw<-.99&&Negative.throttle==0;
+                    UE_LOG(LogTemp,Display,TEXT("USB CHECK measured directions and endpoints %s"),Pass?TEXT("passed"):TEXT("custom profile or mismatch"));
+                }
+            }
+            if(Test==100){S.Radio.Disconnect();Config.usb=false;S.Reset();}
+        }
+        if(Test==96||Test==138||Test==160||Test==188||Test==210||Test==232)
+            FScreenshotRequest::RequestScreenshot(false);
+        if(Test==110||Test==250)Activated=EKeys::Enter;
+        if(Test==132||Test==171||Test==198||Test==218)Activated=EKeys::Escape;
+        if(Test==150)Activated=EKeys::V;
+        if(Test==180||Test==241)Activated=EKeys::X;
+        if(Test==204)Activated=EKeys::Left;
+        if(Test==207)Activated=EKeys::Up;
+        if(Test==211)Activated=EKeys::Escape;
+        if(Test==225)Activated=EKeys::Tab;
+        if((Test==115&&(S.bPaused||!S.bPlaying))||(Test==138&&!S.bPaused)||
+           (Test==160&&!S.bReplay)||(Test==176&&(S.bReplay||!S.bPaused))||
+           (Test==188&&!S.bExitPrompt)||(Test==202&&S.bExitPrompt)||
+           (Test==210&&(S.ViewAngle!=98.f||Config.tilt!=1))||
+           (Test==215&&S.bPaused)||(Test==232&&(!S.bPaused||S.Pad!=1))||
+           (Test==249&&!S.bExitPrompt)||Test>280)
+            UE_LOG(LogTemp,Fatal,TEXT("Failed menu test tick %d"),Test);
+    }
+    else
+    {
+        const bool Menu=S.bPaused&&!S.bReplay;
+        if(Menu!=PC->ShouldShowMouseCursor())
+        {
+            PC->SetShowMouseCursor(Menu);
+            if(Menu)
+            {
+                FInputModeGameAndUI InputMode;
+                InputMode.SetHideCursorDuringCapture(false);
+                InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+                PC->SetInputMode(InputMode);
+            }
+            else PC->SetInputMode(FInputModeGameOnly());
+        }
+        if(Menu&&PC->WasInputKeyJustPressed(EKeys::LeftMouseButton))
+        {
+            float MX=0,MY=0;
+            if(PC->GetMousePosition(MX,MY))for(const auto& Hit:S.Controls)
+                if(Hit.Over(MX,MY)){Activated=Hit.Action;break;}
+        }
+    }
+    const bool Scan=Now>=S.NextDetection;
+    if (!S.bProofMenu&&(S.Radio.Device!=INDEX_NONE || Scan))
+    {
+        if(Scan)S.NextDetection=Now+1;
+        if (!S.Radio.Poll(Scan)&&Config.usb)
+        {
+            if(!S.bNeedsIdle)S.Tell(TEXT("USB disconnected. Check radio or press J for keyboard."));
+            S.bNeedsIdle=true;
+            S.bPaused=true; S.TimeDebt=0;
+        }
+    }
+    if(!S.bProofMenu&&S.bPaused&&!S.bPlaying&&!S.bKeyboardSelected&&!Config.usb&&S.Radio.bReady&&S.Radio.Stage<0&&!S.bExitPrompt)
+    {
+        S.bNeedsIdle=true;Config.usb=true;S.Reset();
+        S.Tell(TEXT("Radio active. Lower throttle to start."));
+    }
+    // Application media focus can remain true as the viewport loses focus.
+    // Stop WinMM input as well as keyboard input, including in PIE.
+    auto* Client=GetWorld()->GetGameViewport();
+    auto* View=Client ? Client->GetGameViewport() : nullptr;
+    if(!S.bProofMenu&&((View && !View->HasFocus()) || (!View && !FApp::HasFocus())))
+    {
+        S.bPaused=true; S.bReplay=false; S.TimeDebt=0;
+        return;
+    }
+    if(S.bExitPrompt)
+    {
+        if(Press(EKeys::Escape)||Press(EKeys::BackSpace))S.bExitPrompt=false;
+        else if(Press(EKeys::Enter))
+        {
+            if(S.bProofMenu)UE_LOG(LogTemp,Display,TEXT("RedLine menu test passed"));
+            if(!GIsEditor)FPlatformMisc::RequestExit(false);
+            else S.bExitPrompt=false;
+        }
+        return;
+    }
+    if(S.Radio.Stage>=0)
+    {
+        if(Press(EKeys::Escape)||Press(EKeys::C))
+        {
+            S.Radio.Disconnect();S.Radio.Poll(true);
+            Config.usb=Config.usb&&S.Radio.bReady;
+            S.bNeedsIdle=Config.usb;S.Reset();S.Tell(TEXT("Calibration cancelled"));
+        }
+        else if(Press(EKeys::Enter))
+        {
+            S.Radio.Capture();
+            if(S.Radio.bReady){S.bKeyboardSelected=false;S.bNeedsIdle=true;Config.usb=true;S.Reset();S.Tell(TEXT("USB radio calibrated"));}
+        }
+        return;
+    }
+    if(Press(EKeys::Escape))
+    {
+        if(S.bReplay||!S.bPaused)
+        {
+            S.bReplay=false;S.bPaused=true;S.TimeDebt=0;
+            SetActorLocationAndRotation(RedLineFPV::Position(S.Sim.pos),RedLineFPV::Attitude(S.Sim));
+        }
+        else if(S.bPlaying)S.Play();
+        else S.bExitPrompt=true;
+        return;
+    }
+    if(S.bPaused&&!S.bReplay&&Press(EKeys::X)){S.bExitPrompt=true;return;}
+    if(Press(EKeys::H))S.bOverlay=!S.bOverlay;
+    if(S.bReplay)
+    {
+        if(Press(EKeys::V)||Press(EKeys::SpaceBar))
+        {
+            S.bReplay=false;
+            SetActorLocationAndRotation(RedLineFPV::Position(S.Sim.pos),RedLineFPV::Attitude(S.Sim));
+            return;
+        }
+        else
+        {
+            if(Press(EKeys::Tab))S.ReplayRate=S.ReplayRate==1.?.5:(S.ReplayRate==.5?.25:1.);
+            S.ReplayAt+=DeltaSeconds*60*S.ReplayRate;
+            if(S.ReplayAt>=static_cast<double>(S.Memory.size()-1))S.ReplayAt=0;
+            const auto I=static_cast<size_t>(S.ReplayAt);
+            const auto& A=S.Memory[I]; const auto& B=S.Memory[I+1];
+            const double Alpha=S.ReplayAt-I;
+            SetActorLocationAndRotation(FMath::Lerp(RedLineFPV::Position(A.pos),RedLineFPV::Position(B.pos),Alpha),
+                FQuat::Slerp(RedLineFPV::Attitude(A),RedLineFPV::Attitude(B),Alpha));
+            return;
+        }
+    }
+    else if(Press(EKeys::V)&&S.Memory.size()>2){S.bPaused=true;S.bReplay=true;S.ReplayAt=0;return;}
+
+    if(Press(EKeys::G))
+    {
+        const bool Recover=S.Sim.crash!=0;
+        if(Recover && !S.CanStart())return;
+        S.Sim.setGod(!Config.god);
+        if(Recover)S.Play();
+        S.Tell(Config.god?TEXT("God mode on"):TEXT("God mode off"));
+    }
+    if(Press(EKeys::B)&&!S.bPaused){S.Marker=S.Sim;S.bMarked=true;S.Tell(TEXT("Marked   /   F to return"));}
+    if(Press(EKeys::F)&&S.bMarked&&S.CanStart())S.Restore(S.Marker,true);
+    if(Press(EKeys::T)&&S.Memory.size()>2&&S.CanStart())
+    {
+        S.Memory.resize(S.Memory.size()>180?S.Memory.size()-180:1);
+        S.Restore(S.Memory.back(),false);
+    }
+    if(Press(EKeys::R)){S.Reset(); S.Play();}
+    if(Press(EKeys::SpaceBar)||Press(EKeys::Enter))
+    {
+        if(S.bPaused)S.Play();
+        else S.bPaused=true;
+    }
+    if(S.bPaused)
+    {
+        constexpr int32 Locations=UE_ARRAY_COUNT(RedLineFPV::Spots);
+        const FKey MapKeys[Locations]={EKeys::One};
+        for(int32 I=0;I<Locations;++I)
+        {
+            if(!Press(MapKeys[I])||S.MapIndex==I)continue;
+            const FString Path=FString(TEXT("/Game/Spots/"))+RedLineFPV::Spots[I];
+            if(!FPackageName::DoesPackageExist(Path)){S.Tell(TEXT("This map still needs its editor import"));break;}
+            UGameplayStatics::OpenLevel(this,FName(*Path));
+            return;
+        }
+        if(Press(EKeys::Tab)){S.Pad=(S.Pad+1)%S.Pads.Num();S.Reset();}
+        if(Press(EKeys::Y))S.Light.Cycle(GetWorld());
+        if(Press(EKeys::L) && !GIsEditor)
+        {
+            RedLineFPV::Detail=(RedLineFPV::Detail+1)%3;
+            RedLineFPV::ApplyDetail();
+        }
+        if(Press(EKeys::Q)){Config.frame=(Config.frame+1)%3;S.Reset();}
+        if(Press(EKeys::P)){Config.profile=(Config.profile+1)%3;S.Reset();}
+        if(Press(EKeys::K)){Config.classic=!Config.classic;S.Reset();}
+        if(Press(EKeys::A)&&!Config.usb){Config.assist=!Config.assist;S.Reset();}
+        if(Press(EKeys::J))
+        {
+            if(Config.usb||S.Radio.bReady){ Config.usb=!Config.usb; S.bKeyboardSelected=!Config.usb;S.bNeedsIdle=Config.usb; S.Reset(); }
+            else S.Tell(TEXT("Connect a USB radio and press C to calibrate"));
+        }
+        if(Press(EKeys::C))
+        {
+            if(S.Radio.Device==INDEX_NONE)S.Tell(TEXT("Connect a Windows joystick with at least four axes"));
+            else S.Radio.BeginCalibration();
+        }
+        if(Press(EKeys::Up))Config.tilt=FMath::Min(25.,Config.tilt+1);
+        if(Press(EKeys::Down))Config.tilt=FMath::Max(-10.,Config.tilt-1);
+        if(Press(EKeys::Left))Camera->SetFieldOfView(FMath::Max(80.f,Camera->FieldOfView-5.f));
+        if(Press(EKeys::Right))Camera->SetFieldOfView(FMath::Min(135.f,Camera->FieldOfView+5.f));
+        S.ViewAngle=Camera->FieldOfView;
+    }
+    else
+    {
+        if (Config.usb&&!S.Radio.bReady){S.bPaused=true;S.Tell(TEXT("Connect or calibrate the radio"));return;}
+        const rl::Sticks Controls=Config.usb ? S.Radio.Read() :
+            rl::Sticks{Axis(EKeys::Right,EKeys::Left),Axis(EKeys::Up,EKeys::Down),Axis(EKeys::D,EKeys::A),Axis(EKeys::W,EKeys::S)};
+        S.Advance(DeltaSeconds,Controls);
+    }
+    SetActorLocationAndRotation(RedLineFPV::Position(S.Sim.pos),RedLineFPV::Attitude(S.Sim));
+}
+
+void ARedLineFPVHUD::DrawHUD()
+{
+    Super::DrawHUD();
+    if(!Canvas||!PlayerOwner||!GEngine)return;
+    const auto* Pawn=Cast<ARedLineFPVPilot>(PlayerOwner->GetPawn());
+    const auto* PilotData=Pawn?Pawn->GetPilotState():nullptr;
+    if(!PilotData || (PilotData->bProof && !PilotData->bProofMenu))return;
+    const auto& S=*PilotData;
+    const float W=Canvas->ClipX, H=Canvas->ClipY;
+    const float U=FMath::Min(W/1350.f,H/810.f);
+    const FLinearColor Paper(.95f,.91f,.86f), Orange(1.f,.18f,.038f), Muted(.54f,.60f,.7f), Ink(.005f,.008f,.014f,.91f);
+    auto Print=[this,U](const FString& Text,float X,float Y,float Scale,FLinearColor Color)
+    {
+        DrawText(Text,Color,X*U,Y*U,GEngine->GetMediumFont(),Scale*U,false);
+    };
+    if(!S.bValid)
+    {
+        DrawRect(Ink,20,20,840*U,100*U);
+        Print(TEXT("RedLine FPV   /   Open a generated map in Content > Spots to fly."),50,55,1.3f,Orange);
+        return;
+    }
+    const auto& F=S.Sim;
+    const auto& C=F.cfg;
+    const auto* Mode=C.usb?TEXT("USB ACRO"):(C.assist?TEXT("KEYS ASSIST"):TEXT("KEYS ACRO"));
+    S.Controls.Reset();
+    if(S.bPaused&&!S.bReplay)
+    {
+        const FLinearColor Deep(.006f,.008f,.014f,.965f),Rule(.104f,.124f,.153f),Chip(.029f,.041f,.059f),Hover(.094f,.114f,.147f);
+        const FLinearColor Red(.99f,.075f,.032f),White(.99f,.985f,.97f);
+        const float Right=W/U-402.f;
+        const auto Box=[this,U](float X,float Y,float Width,float Height,FLinearColor Tint)
+        {
+            DrawRect(Tint,X*U,Y*U,Width*U,Height*U);
+        };
+        const auto Fit=[&](const FString& Text,float X,float Y,float Limit,float Zoom,FLinearColor Tint,bool AlignRight=false)
+        {
+            float TW=0,TH=0;
+            GetTextSize(Text,TW,TH,GEngine->GetMediumFont(),1.f);
+            const float Z=FMath::Min(Zoom,Limit/FMath::Max(1.f,TW));
+            Print(Text,X+(AlignRight?Limit-Z*TW:0),Y-Z*TH*.5f,Z,Tint);
+        };
+        float MX=-1,MY=-1;
+        if(!S.bProofMenu)PlayerOwner->GetMousePosition(MX,MY);
+        const auto Hit=[&](FKey Action,float X,float Y,float Width,float Height)
+        {
+            auto& Area=S.Controls.AddDefaulted_GetRef();
+            Area={Action,X*U,Y*U,Width*U,Height*U};
+            return Area.Over(MX,MY);
+        };
+        const auto Button=[&](FKey Action,const TCHAR* K,const TCHAR* Label,float X,float Y,float Width,bool Accent=false)
+        {
+            const bool Over=Hit(Action,X,Y,Width,51);
+            const FLinearColor BG=Accent?(Over?Orange:Red):(Over?Hover:Chip);
+            const float KeyW=FCString::Strlen(K)>3?72.f:48.f;
+            Box(X,Y,Width,51,BG);
+            Fit(Label,X+15,Y+25,Width-KeyW-35,1.17f,White);
+            Box(X+Width-KeyW-10,Y+11,KeyW,29,Deep);
+            Fit(K,X+Width-KeyW-3,Y+25,KeyW-14,1.02f,Paper,true);
+        };
+        const auto Row=[&](FKey Action,const TCHAR* K,const TCHAR* Name,const FString& Value,float Y)
+        {
+            const bool Over=Hit(Action,48,Y,446,36);
+            if(Over)Box(48,Y,446,36,Hover);
+            Box(54,Y+5,49,26,Over?Red:Chip);
+            Fit(K,62,Y+18,34,1.01f,White);
+            Fit(Name,116,Y+18,140,1.1f,Muted);
+            Fit(Value,258,Y+18,228,1.075f,White,true);
+        };
+        const auto Adjust=[&](float Y,const TCHAR* Name,const FString& Value,FKey Minus,FKey Plus,const TCHAR* A,const TCHAR* B)
+        {
+            Fit(Name,55,Y+18,140,1.1f,Muted);
+            Fit(Value,200,Y+18,111,1.09f,Paper,true);
+            for(int32 I=0;I<2;++I)
+            {
+                const float X=326.f+I*84.f;
+                const bool Over=Hit(I?Plus:Minus,X,Y,78,36);
+                Box(X,Y+4,78,28,Over?Red:Chip);
+                Fit(I?B:A,X+8,Y+18,62,1.01f,White);
+            }
+        };
+        Box(0,0,W/U,H/U,FLinearColor(0,0,0,.19f));
+        Box(26,24,490,762,Deep);
+        Box(26,24,490,4,Red);
+        for(int32 I=0;I<3;++I)DrawLine((57+I*10)*U,73*U,(66+I*10)*U,50*U,Red,5.6f*U);
+        Fit(TEXT("RedLine FPV"),101,61,244,1.68f,White);
+        Fit(TEXT("V2.1   /   FREE FLIGHT"),280,62,206,1.01f,Muted,true);
+        Box(54,93,432,1,Rule);
+        Fit(RedLineFPV::Titles[S.MapIndex],51,126,303,2.1f,Paper);
+        Fit(F.crash?TEXT("GROUNDED"):(S.bPlaying?TEXT("PAUSED"):TEXT("READY")),362,126,124,1.09f,Orange,true);
+        Fit(RedLineFPV::Places[S.MapIndex],55,160,430,1.01f,Muted);
+        if(S.bExitPrompt)
+        {
+            Fit(TEXT("Quit to desktop?"),54,304,427,2.12f,White);
+            Fit(TEXT("Your current flight and replay will close."),54,353,427,1.09f,Muted);
+            Button(EKeys::Enter,TEXT("ENTER"),TEXT("QUIT TO DESKTOP"),54,416,432,true);
+            Button(EKeys::Escape,TEXT("ESC"),TEXT("BACK TO MENU"),54,478,432);
+        }
+        else if(S.Radio.Stage>=0)
+        {
+            const int32 Step=FMath::Clamp(S.Radio.Stage,0,9);
+            Fit(FString::Printf(TEXT("CALIBRATE RADIO    /    %02d OF 10"),Step+1),54,238,432,1.07f,Orange);
+            for(int32 I=0;I<10;++I)Box(54+I*43.f,267,39,5,I<=Step?Red:Rule);
+            Fit(RedLineFPV::Prompts[Step],54,334,432,1.59f,White);
+            Fit(TEXT("Hold this position and press Enter."),54,378,432,1.1f,Muted);
+            Fit(S.Radio.Status,54,427,432,1.1f,Orange);
+            Button(EKeys::Enter,TEXT("ENTER"),Step==9?TEXT("SAVE CALIBRATION"):TEXT("RECORD POSITION"),54,502,432,true);
+            Button(EKeys::Escape,TEXT("ESC"),TEXT("CANCEL"),54,564,432);
+        }
+        else
+        {
+            Row(EKeys::Tab,TEXT("TAB"),TEXT("Launch point"),S.Pads[S.Pad].Name,186);
+            Row(EKeys::Q,TEXT("Q"),TEXT("Quad"),RedLineFPV::Builds[C.frame],222);
+            Row(EKeys::P,TEXT("P"),TEXT("Rates"),RedLineFPV::Profiles[C.profile],258);
+            Row(EKeys::K,TEXT("K"),TEXT("Physics"),C.classic?TEXT("CLASSIC"):TEXT("ROTOR DRAG"),294);
+            Row(EKeys::G,TEXT("G"),TEXT("God mode"),F.crash?TEXT("RECOVER"):(C.god?TEXT("ON"):TEXT("OFF")),330);
+            Row(EKeys::H,TEXT("H"),TEXT("Flight display"),S.bOverlay?TEXT("ON"):TEXT("OFF"),366);
+            Box(54,412,432,1,Rule);
+            Row(EKeys::Y,TEXT("Y"),TEXT("Daylight"),RedLineFPV::LightingNames[S.Light.Look],422);
+            if(!GIsEditor)Row(EKeys::L,TEXT("L"),TEXT("Graphics"),RedLineFPV::QualityNames[RedLineFPV::Detail],458);
+            Adjust(500,TEXT("Camera tilt"),FString::Printf(TEXT("%.0f deg"),F.tilt()),EKeys::Down,EKeys::Up,TEXT("-  Down"),TEXT("+  Up"));
+            Adjust(538,TEXT("Field of view"),FString::Printf(TEXT("%.0f deg"),S.ViewAngle),EKeys::Left,EKeys::Right,TEXT("-  Left"),TEXT("+  Right"));
+            Fit(FString::Printf(TEXT("%.0f g     /     %s     /     %.0f FPS"),F.mass*1000,Mode,1000.f/FMath::Max(1.f,S.FrameMs)),55,603,430,1.02f,Muted);
+            Button(F.crash?EKeys::G:EKeys::Enter,F.crash?TEXT("G"):TEXT("ENTER"),F.crash?TEXT("RECOVER IN PLACE"):(S.bPlaying?TEXT("RESUME FLIGHT"):TEXT("START FLIGHT")),54,633,432,true);
+            Button(EKeys::X,TEXT("X"),TEXT("QUIT TO DESKTOP"),54,694,432);
+        }
+        Fit(TEXT("Turntable adapted from David SEVE    /    CC BY 4.0    /    CREDITS.txt"),54,765,432,.9f,Muted);
+        const bool HasRadio=S.Radio.Device!=INDEX_NONE;
+        const bool Ready=HasRadio&&S.Radio.bReady;
+        const float RX=Right+23;
+        Box(Right,24,376,HasRadio?547:280,Deep);
+        Box(Right,24,376,4,HasRadio?Orange:Rule);
+        Fit(TEXT("CONTROLS"),RX,60,168,1.25f,Paper);
+        Fit(Ready?TEXT("MAPPED"):(HasRadio?TEXT("USB DETECTED"):TEXT("KEYBOARD")),RX+160,60,170,1.01f,HasRadio?Orange:Muted,true);
+        Fit(HasRadio?S.Radio.Label():FString(TEXT("Connect a USB radio in joystick mode.")),RX,96,330,1.08f,Muted);
+        if(HasRadio)
+        {
+            const auto Bar=[&](const FString& Name,float Y,double Position,bool Throttle)
+            {
+                const float Value=FMath::Clamp(float(Position),Throttle?0.f:-1.f,1.f);
+                Fit(Name,RX,Y,107,.99f,Muted);
+                const float Ux=RX+109,Zero=Throttle?Ux:Ux+80,Step=Throttle?160.f:80.f;
+                Box(Ux,Y-3,160,6,Rule);
+                Box(FMath::Min(Zero,Zero+Value*Step),Y-3,FMath::Abs(Value)*Step,6,Red);
+                Box(Zero+Value*Step-2,Y-6,4,12,Paper);
+                Fit(FString::Printf(TEXT("%.0f%%"),Value*100),RX+270,Y,60,.99f,Paper,true);
+            };
+            const auto Stick=S.Radio.Read();
+            const TCHAR* AxisNames[]={TEXT("Throttle"),TEXT("Roll"),TEXT("Pitch"),TEXT("Yaw")};
+            const double Values[]={Stick.throttle,Stick.roll,Stick.pitch,Stick.yaw};
+            for(int32 I=0;I<4;++I)
+            {
+                const FString Mapped=Ready?FString::Printf(TEXT("%s  %d"),AxisNames[I],S.Radio.Axis[I].Index+1):FString(AxisNames[I]);
+                Bar(Mapped,132.f+I*28.f,Values[I],I==0);
+            }
+            Fit(TEXT("RAW USB AXES"),RX,253,210,.99f,Orange);
+            for(int32 I=0;I<6;++I)Bar(FString::Printf(TEXT("Axis %d"),I+1),281.f+I*22.f,S.Radio.Raw[I],false);
+        }
+        const float ControlY=HasRadio?419.f:127.f;
+        if(!S.bExitPrompt&&S.Radio.Stage<0)
+        {
+            Button(EKeys::J,TEXT("J"),C.usb?TEXT("USE KEYBOARD"):TEXT("USE RADIO"),RX,ControlY,330);
+            Button(EKeys::C,TEXT("C"),TEXT("CALIBRATE"),RX,ControlY+59,199);
+            if(!C.usb)Button(EKeys::A,TEXT("A"),C.assist?TEXT("ASSIST ON"):TEXT("ASSIST OFF"),RX+207,ControlY+59,123);
+            Fit(C.usb?TEXT("Lower throttle before launch."):TEXT("Arrows   Pitch / roll     W S   Lift     A D   Yaw"),RX,ControlY+127,330,.96f,Muted);
+        }
+        else Fit(S.bExitPrompt?TEXT("Press Esc to cancel."):TEXT("Move only the requested stick."),RX,ControlY+31,330,1.04f,Paper);
+        if(!S.bExitPrompt&&S.Radio.Stage<0)
+        {
+            Box(Right,639,376,147,Deep);
+            Fit(TEXT("FLIGHT SHORTCUTS"),RX,663,330,1.02f,Orange);
+            Fit(TEXT("Esc   Pause / resume       R   Restart"),RX,694,330,1.04f,Paper);
+            Fit(TEXT("B   Mark position             F   Return"),RX,725,330,1.04f,Paper);
+            Fit(TEXT("T   Rewind                        V   Replay"),RX,756,330,1.04f,Paper);
+        }
+    }
+    else if(S.bOverlay)
+    {
+        const auto& Show=S.bReplay ? S.Memory[static_cast<size_t>(S.ReplayAt)] : F;
+        const double Speed=3.6*std::sqrt(Show.vel[0]*Show.vel[0]+Show.vel[1]*Show.vel[1]+Show.vel[2]*Show.vel[2]);
+        DrawRect(Ink,34*U,32*U,441*U,78*U);
+        Print(FString(RedLineFPV::Titles[S.MapIndex])+(C.god?TEXT("   /   GOD MODE"):TEXT("")),52,42,1.24f,Paper);
+        Print(FString::Printf(TEXT("%.0f km/h     %.1f m     THR %.0f%%     %s"),Speed,Show.pos[1]-.18,Show.sticks.throttle*100,Mode),52,77,1.03f,Orange);
+        if(S.bReplay)Print(FString::Printf(TEXT("REPLAY  %.2fx    /   Tab speed   Esc exit"),S.ReplayRate),52,130,1.2f,Paper);
+        else {DrawRect(Ink,W-173*U,32*U,143*U,38*U);Print(TEXT("ESC    MENU"),W/U-153,40,1.03f,Paper);}
+        if(!S.bReplay)DrawRect(Paper,W*.5f-2,H*.5f-2,4,4);
+        for(int32 I=0;I<2;++I)
+        {
+            const float X=W*.5f+(I?62:-62)*U,Y=H-94*U;
+            DrawRect(Ink,X-46*U,Y-46*U,92*U,92*U);
+            DrawRect(Muted,X-46*U,Y,92*U,U);
+            DrawRect(Muted,X,Y-46*U,U,92*U);
+            const float DX=float(I?Show.sticks.roll:Show.sticks.yaw);
+            const float DY=float(I?Show.sticks.pitch:2.*Show.sticks.throttle-1.);
+            DrawRect(Orange,X+(DX*40-5)*U,Y-(DY*40+5)*U,10*U,10*U);
+        }
+    }
+    if(S.Until>FPlatformTime::Seconds())
+    {
+        const float Mid=0.5f*W-239.f*U;
+        DrawRect(Ink,Mid,568*U,478*U,60*U);
+        Print(S.Notice,Mid/U+12,587,1.f,Paper);
+    }
+}
