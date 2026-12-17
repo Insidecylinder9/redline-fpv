@@ -36,7 +36,7 @@ The project started with a question about how a five-inch quad should respond to
 
 - [Flight dynamics](native/v2.1/Source/RedLineFPV/FlightCore.h) · [USB radio mapping](native/v2.1/Source/RedLineFPV/RotorRadio.cpp) · [Collision detection](native/v2.1/Source/RedLineFPV/ScanCollision.inl)
 - [Level generation](refine/README.md) · [Browser simulator](sim) · [Tests](tests)
-- [Build Windows and browser editions](docs/BUILD.md) · [Development notes](docs/HISTORY.md)
+- [Build Windows and browser editions](docs/BUILD.md) · [Development notes](docs/HISTORY.md) · [Recreate the closing flight](docs/FILM.md) · [Recreate the closing flight](docs/FILM.md)
 
 To play, download a **Windows-x64** or **Offline-Web** ZIP from Releases. GitHub’s **Source code** download contains the project code. Native developers also need the matching **Unreal-Content** ZIP.
 
