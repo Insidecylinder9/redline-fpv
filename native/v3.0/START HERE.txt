@@ -1,0 +1,33 @@
+RedLine FPV  /  V3.0  /  La Rotonde
+
+Read PLAYER-TERMS.txt. Run RedLineFPV.exe from the folder containing
+Engine and RedLineFPV. Keep all files together. DX12 and the Microsoft
+Visual C++ x64 runtime are required. The release is unsigned.
+
+Use a USB data cable and select USB Joystick on the radio. Keep real
+aircraft off. For a new radio, follow the ten on-screen positions.
+Move only the requested stick and press Enter at each step. Check the
+bars, lower the throttle, center the other sticks and press Enter.
+C recalibrates from the menu. Esc during setup chooses the keyboard.
+After changing the channel order on your radio, calibrate again.
+
+Press Tab in the menu to cycle all eight launch points. Try these lines.
+  East bridge     Fly beneath the transfer bridge toward the dome.
+  North shaft     Climb above the roof, dive through the open shaft,
+                  catch the descent and leave through the south door.
+  West gantry     Follow the open loading lane toward the dome.
+  Boiler house    Thread the stacks, then drop into the service aisle.
+
+Press Esc to pause. X, then Enter quits from the menu. Press B to save
+a position, F to return to that marker, T to rewind, V for replay, R to
+restart, H to toggle the flight display and G to toggle God mode.
+Paused settings include K for physics, M for motion blur, Q for aircraft,
+P for rates, L for graphics and Y for daylight. Left/right adjust FOV,
+up/down change camera tilt. J changes input. Keyboard uses arrows for
+pitch and roll, W/S for lift and A/D for yaw.
+
+Default practice uses Classic drag and light blur. Free flight is untimed.
+The ceiling is 400 feet above the yard. A warning leads you back from
+the outer edge. A three-second timeout or five metres beyond the edge
+returns you to a recent safe position. Please report any clipping or
+unexpected collisions with the launch point, route and control settings.

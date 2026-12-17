@@ -1,7 +1,7 @@
 # RedLine FPV native projects. Windows PowerShell 5.1 or PowerShell 7.
 [CmdletBinding()]
 param(
-    [ValidateSet('v1.0','v2.0','v2.1')][string]$Version='v2.1',
+    [ValidateSet('v1.0','v2.0','v2.1','v2.2','v3.0')][string]$Version='v3.0',
     [ValidateSet('Check','Build','Play','Package','Import')][string]$Action='Check',
     [string]$EngineRoot=$env:REDLINE_UE_ROOT,
     [string]$ContentZip,
@@ -15,7 +15,7 @@ $release=$Version.Substring(1)+'.0'
 $zipName="RedLine-FPV-$release-Unreal-Content.zip"
 $maps=@('grigny')
 if($Version -eq 'v1.0'){ $maps=@('packard','detroit','tower','hotel','works') }
-if($Steel -and ($Action -ne 'Import' -or $Version -ne 'v2.1')){throw '-Steel requires -Version v2.1 -Action Import.'}
+if($Steel -and ($Action -ne 'Import' -or $Version -notin @('v2.1','v2.2','v3.0'))){throw 'Use -Steel with -Action Import and version v2.1, v2.2 or v3.0.'}
 if(!(Test-Path -LiteralPath $project -PathType Leaf)){throw "Missing $project"}
 $needed=@()
 foreach($id in $maps){
@@ -71,6 +71,12 @@ if($Action -eq 'Import'){
         $metadata=Get-Content -LiteralPath (Join-Path $dir "Exchange\$id.json") -Raw | ConvertFrom-Json
         if($metadata.id -ne $id -or (Get-FileHash -LiteralPath $glb).Hash -ne $metadata.sha256){throw "GLB manifest mismatch for $id"}
     }
+    if($Version -eq 'v3.0'){
+        0..16 | ForEach-Object {
+            $file=Join-Path $dir ('Paint/T_YardPaint{0:00}.png' -f $_)
+            if(!(Test-Path -LiteralPath $file)){throw 'Run node flight30/make-paint.mjs native/v3.0 first.'}
+        }
+    }
     if($Steel){
         foreach($set in 'rusty_iron_02','rusty_metal_04'){
             foreach($type in 'diff','nor_dx','arm'){
@@ -106,6 +112,7 @@ if($Action -eq 'Import'){
                 Invoke-RedLineEditorPass 'precision' 'Saved scan with full fallback triangles'
             }
             if($Steel){Invoke-RedLineEditorPass 'steel' 'Rebuilt rim'}
+            if($Version -eq 'v3.0'){Invoke-RedLineEditorPass 'repaint' 'Saved 17 weathered paint instances'}
         }
     } finally { $env:REDLINE_SPOT=$previous }
     return
@@ -122,5 +129,5 @@ $windows=Join-Path $dir 'Saved\StagedBuilds\Windows'
 if($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath (Join-Path $windows 'RedLineFPV.exe'))){throw "Packaging failed with exit code $LASTEXITCODE."}
 foreach($name in 'CREDITS.txt','THIRD-PARTY.txt'){Copy-Item -LiteralPath (Join-Path $dir $name) -Destination $windows -Force}
 foreach($name in 'LICENSE','docs\PLAYER-TERMS.txt'){Copy-Item -LiteralPath (Join-Path $repo $name) -Destination $windows -Force}
+if(Test-Path "$dir/START HERE.txt"){Copy-Item -LiteralPath "$dir/START HERE.txt" -Destination $windows -Force}
 Write-Output "Standalone build $windows\RedLineFPV.exe"
-

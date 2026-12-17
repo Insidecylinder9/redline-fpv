@@ -1,0 +1,43 @@
+RedLine FPV 2.2  |  La Rotonde, Grigny
+Free Windows x64 practice simulator
+https://github.com/Insidecylinder9/redline-fpv
+
+GET FLYING
+
+Read PLAYER-TERMS.txt. Extract the whole ZIP into a fresh folder.
+Run RedLineFPV.exe beside Engine and RedLineFPV. This build needs a DX12
+graphics card and the Microsoft Visual C++ x64 runtime. No editor needed.
+
+Keep real aircraft off. Connect your transmitter with a USB data cable
+and choose USB Joystick. The first time you use a radio in 2.2 you must
+calibrate it. Follow the ten prompts. Hold each position and press Enter.
+Move only the requested axis, keeping the throttle low except when asked.
+Check the live meters, lower throttle, center the other sticks and press
+Enter to launch. C recalibrates at any time from the menu. Use C after
+changing the radio's model, channel assignment, travel, trim or rates.
+A unique radio ID allows the game to remember a confirmed calibration.
+A radio without one needs setup at each connection. Esc during setup
+switches to the keyboard. J selects the transmitter again.
+
+FREE FLIGHT
+
+God mode starts on. Touch down, recover and try the line again. The yard
+and ceiling cues point you back to the finished area. Return in 3 seconds
+or before crossing the outer buffer of 5 m, whichever comes first. The
+simulator will otherwise bring you back to a safe point on your own line.
+
+Esc pauses or resumes. Esc, then X and Enter quits to desktop.
+K cycles Classic, Blended and Rotor Drag while paused. Classic gives
+the most braking in a throttle cut. The five-inch quad weighs 750 g.
+M cycles Light, Cinematic and Off. H toggles the flight display.
+For the 2.1 feel use Rotor Drag, 103 degrees and blur Off.
+For the 1.0 view use 110 degrees. Left and right adjust field of view.
+Up and down set tilt. L changes graphics quality. Y changes daylight.
+Tab chooses a launch point. Q changes quad. P changes rates.
+G toggles God mode. R restarts. B marks a position, F returns to it,
+T rewinds about three seconds, V replays and Tab changes replay speed.
+Keyboard flight uses arrow keys, W/S for lift, A/D for yaw.
+
+All flight sessions are untimed. Use the Issues tab on GitHub to tell
+us which quad, launch, inputs and settings reproduce a problem.
+See CREDITS.txt for David SEVE's turntable scan and license.

@@ -1,0 +1,109 @@
+﻿Line,Rates,Result,Minimum hull clearance (m),Peak speed (m/s),Low point (m),High point (m),Physics ticks,Closest X (m),"Closest Y (up, m)",Closest Z (m),Triangle index
+Boiler stacks to aisle,Agile,PASS,2.2507,12.0,2.5,2.5,1280,62.9155,2.5,81.9931,671499
+Boiler stacks to aisle,Precision,PASS,2.2507,12.0,2.5,2.5,1280,62.9155,2.5,81.9931,671499
+Boiler stacks upper gap,Agile,PASS,1.2307,12.0,5.8,5.8,1280,62.6872,5.8,81.6956,748084
+Boiler stacks upper gap,Precision,PASS,1.2307,12.0,5.8,5.8,1280,62.6872,5.8,81.6956,748084
+Crane between legs,Agile,PASS,5.8557,11.0,6.0,6.0,1135,-92.0,6.0,-80.6667,8832
+Crane between legs,Precision,PASS,5.8557,11.0,6.0,6.0,1135,-92.0,6.0,-80.6667,8832
+Dome east departure,Agile,PASS,1.8002,14.0,2.0,2.0,2435,57.5042,2.0,0.0,669026
+Dome east departure,Precision,PASS,1.8002,14.0,2.0,2.0,2435,57.5042,2.0,0.0,669026
+Dome west departure,Agile,PASS,1.8002,14.0,2.0,2.0,2915,-57.0042,2.0,0.0,674223
+Dome west departure,Precision,PASS,1.8002,14.0,2.0,2.0,2915,-57.0042,2.0,0.0,674223
+East mill north floor,Agile,PASS,1.2007,11.0,2.0,2.0,1615,71.8729,2.0,-17.0,782288
+East mill north floor,Precision,PASS,1.2007,11.0,2.0,2.0,1615,71.8729,2.0,-17.0,782288
+East mill return corridor,Agile,PASS,0.9657,9.0,7.2,7.2,1707,88.6,7.2,14.2375,669529
+East mill return corridor,Precision,PASS,0.9657,9.0,7.2,7.2,1707,88.6,7.2,14.2375,669529
+East mill south floor,Agile,PASS,1.2007,11.0,2.0,2.0,1615,71.8729,2.0,17.0,785504
+East mill south floor,Precision,PASS,1.2007,11.0,2.0,2.0,1615,71.8729,2.0,17.0,785504
+East transfer underpass to dome,Agile,PASS,1.8002,14.0,2.0,2.0,2435,108.0,2.0,0.0,669027
+East transfer underpass to dome,Precision,PASS,1.8002,14.0,2.0,2.0,2435,108.0,2.0,0.0,669027
+Factory approach,Agile,PASS,1.8002,11.0,2.0,2.0,982,2.0,2.0,-68.0,666735
+Factory approach,Precision,PASS,1.8002,11.0,2.0,2.0,982,2.0,2.0,-68.0,666735
+Factory cross aisle,Agile,PASS,1.8002,11.0,2.0,2.0,1615,-2.9937,2.0,-90.5,666734
+Factory cross aisle,Precision,PASS,1.8002,11.0,2.0,2.0,1615,-2.9937,2.0,-90.5,666734
+Factory middle floor,Agile,PASS,1.7407,11.0,6.8,6.8,1921,2.0,6.8,-107.9896,665246
+Factory middle floor,Precision,PASS,1.7407,11.0,6.8,6.8,1921,2.0,6.8,-107.9896,665246
+Factory south door,Agile,PASS,1.8002,11.0,2.0,2.0,982,2.0,2.0,-90.5,666735
+Factory south door,Precision,PASS,1.8002,11.0,2.0,2.0,982,2.0,2.0,-90.5,666735
+Factory upper floor,Agile,PASS,1.7407,11.0,11.6,11.6,1921,2.0,11.6,-107.9896,665774
+Factory upper floor,Precision,PASS,1.7407,11.0,11.6,11.6,1921,2.0,11.6,-107.9896,665774
+Gantry overhead gap,Agile,PASS,1.1357,11.0,5.0,5.0,1746,-119.25,5.0,0.0,755488
+Gantry overhead gap,Precision,PASS,1.1357,11.0,5.0,5.0,1746,-119.25,5.0,0.0,755488
+Garage 1,Agile,PASS,2.2274,10.0,2.55,2.55,1191,-72.0,2.55,-36.4833,754456
+Garage 1,Precision,PASS,2.2274,10.0,2.55,2.55,1191,-72.0,2.55,-36.4833,754456
+Garage 10,Agile,PASS,2.3307,10.0,2.55,2.55,1738,-134.6778,2.55,53.558,680102
+Garage 10,Precision,PASS,2.3307,10.0,2.55,2.55,1738,-134.6778,2.55,53.558,680102
+Garage 11,Agile,PASS,1.9933,10.0,2.55,2.55,1464,-119.0,2.55,61.75,791590
+Garage 11,Precision,PASS,1.9933,10.0,2.55,2.55,1464,-119.0,2.55,61.75,791590
+Garage 12,Agile,PASS,2.1695,10.0,2.55,2.55,1191,-150.4833,2.55,17.0,759244
+Garage 12,Precision,PASS,2.1695,10.0,2.55,2.55,1191,-150.4833,2.55,17.0,759244
+Garage 13,Agile,PASS,2.3307,10.0,2.55,2.55,1464,2.0,2.55,112.1667,671966
+Garage 13,Precision,PASS,2.3307,10.0,2.55,2.55,1464,2.0,2.55,112.1667,671966
+Garage 2,Agile,PASS,2.3307,10.0,2.55,2.55,1191,-55.4584,2.55,-64.15,686858
+Garage 2,Precision,PASS,2.3307,10.0,2.55,2.55,1191,-55.4584,2.55,-64.15,686858
+Garage 3,Agile,PASS,2.3307,10.0,2.55,2.55,1464,-31.8267,2.55,-122.4449,686990
+Garage 3,Precision,PASS,2.3307,10.0,2.55,2.55,1464,-31.8267,2.55,-122.4449,686990
+Garage 4,Agile,PASS,2.3307,10.0,2.55,2.55,1464,-10.8333,2.55,-141.0,666794
+Garage 4,Precision,PASS,2.3307,10.0,2.55,2.55,1464,-10.8333,2.55,-141.0,666794
+Garage 5,Agile,PASS,2.3307,10.0,2.55,2.55,1464,42.0204,2.55,-78.9959,666903
+Garage 5,Precision,PASS,2.3307,10.0,2.55,2.55,1464,42.0204,2.55,-78.9959,666903
+Garage 6,Agile,PASS,2.3307,10.0,2.55,2.55,1464,56.4623,2.55,-57.9469,663098
+Garage 6,Precision,PASS,2.3307,10.0,2.55,2.55,1464,56.4623,2.55,-57.9469,663098
+Garage 7,Agile,PASS,2.3307,10.0,2.55,2.55,1465,63.3805,2.55,49.5095,670742
+Garage 7,Precision,PASS,2.3307,10.0,2.55,2.55,1465,63.3805,2.55,49.5095,670742
+Garage 8,Agile,PASS,2.3307,10.0,2.55,2.55,1464,-39.1708,2.55,73.6165,681686
+Garage 8,Precision,PASS,2.3307,10.0,2.55,2.55,1464,-39.1708,2.55,73.6165,681686
+Garage 9,Agile,PASS,2.299,10.0,2.55,2.55,1738,-0.1619,2.55,90.1412,761488
+Garage 9,Precision,PASS,2.299,10.0,2.55,2.55,1738,-0.1619,2.55,90.1412,761488
+North deck,Agile,PASS,1.0657,11.0,7.5,7.5,2182,-33.2479,7.5,-101.5,687213
+North deck,Precision,PASS,1.0657,11.0,7.5,7.5,2182,-33.2479,7.5,-101.5,687213
+North factory dive + south pullout,Agile,PASS,1.7988,10.0,1.9986,21.0,2583,2.0,1.9986,-88.6634,666735
+North factory dive + south pullout,Precision,PASS,1.7988,10.0,1.9986,21.0,2583,2.0,1.9986,-88.6619,666735
+North freight east second gap,Agile,PASS,1.8797,11.0,2.1,2.1,786,125.3146,2.1,-41.5,660123
+North freight east second gap,Precision,PASS,1.8797,11.0,2.1,2.1,786,125.3146,2.1,-41.5,660123
+North freight east shed,Agile,PASS,2.3797,11.0,2.6,2.6,2095,132.0,2.6,-9.8188,660123
+North freight east shed,Precision,PASS,2.3797,11.0,2.6,2.6,2095,132.0,2.6,-9.8188,660123
+North freight east wall gap,Agile,PASS,1.8797,11.0,2.1,2.1,786,125.3146,2.1,-27.5,660123
+North freight east wall gap,Precision,PASS,1.8797,11.0,2.1,2.1,786,125.3146,2.1,-27.5,660123
+North freight outer second gap,Agile,PASS,1.8797,11.0,2.1,2.1,786,33.5,2.1,-128.3146,663567
+North freight outer second gap,Precision,PASS,1.8797,11.0,2.1,2.1,786,33.5,2.1,-128.3146,663567
+North freight outer shed,Agile,PASS,1.4322,11.0,2.6,2.6,2095,20.0,2.6,-135.0,666886
+North freight outer shed,Precision,PASS,1.4322,11.0,2.6,2.6,2095,20.0,2.6,-135.0,666886
+North freight outer wall gap,Agile,PASS,1.8797,11.0,2.1,2.1,786,47.5,2.1,-128.3146,663567
+North freight outer wall gap,Precision,PASS,1.8797,11.0,2.1,2.1,786,47.5,2.1,-128.3146,663567
+North freight siding,Agile,PASS,1.3423,11.0,2.0,2.0,1266,24.075,2.0,-116.0,734297
+North freight siding,Precision,PASS,1.3423,11.0,2.0,2.0,1266,24.075,2.0,-116.0,734297
+North freight wagon slot,Agile,PASS,1.3423,11.0,2.0,2.0,1397,114.0,2.0,-18.8938,728897
+North freight wagon slot,Precision,PASS,1.3423,11.0,2.0,2.0,1397,114.0,2.0,-18.8938,728897
+Silo gap,Agile,PASS,2.8657,11.0,8.0,8.0,830,-50.0,8.0,111.9917,796787
+Silo gap,Precision,PASS,2.8657,11.0,8.0,8.0,830,-50.0,8.0,111.9917,796787
+Silo gap 2,Agile,PASS,2.8657,11.0,7.0,7.0,830,-36.0,7.0,111.9917,796835
+Silo gap 2,Precision,PASS,2.8657,11.0,7.0,7.0,830,-36.0,7.0,111.9917,796835
+South freight east second gap,Agile,PASS,1.8797,11.0,2.1,2.1,786,125.3146,2.1,20.5,668751
+South freight east second gap,Precision,PASS,1.8797,11.0,2.1,2.1,786,125.3146,2.1,20.5,668751
+South freight east shed,Agile,PASS,2.3797,11.0,2.6,2.6,2095,132.0,2.6,9.8188,668750
+South freight east shed,Precision,PASS,2.3797,11.0,2.6,2.6,2095,132.0,2.6,9.8188,668750
+South freight east wall gap,Agile,PASS,1.8797,11.0,2.1,2.1,786,125.3146,2.1,34.5,668751
+South freight east wall gap,Precision,PASS,1.8797,11.0,2.1,2.1,786,125.3146,2.1,34.5,668751
+South freight outer second gap,Agile,PASS,1.8797,11.0,2.1,2.1,786,33.5,2.1,128.3146,671222
+South freight outer second gap,Precision,PASS,1.8797,11.0,2.1,2.1,786,33.5,2.1,128.3146,671222
+South freight outer shed,Agile,PASS,2.3797,11.0,2.6,2.6,2095,22.8188,2.6,135.0,671222
+South freight outer shed,Precision,PASS,2.3797,11.0,2.6,2.6,2095,22.8188,2.6,135.0,671222
+South freight outer wall gap,Agile,PASS,1.8797,11.0,2.1,2.1,786,47.5,2.1,128.3146,671222
+South freight outer wall gap,Precision,PASS,1.8797,11.0,2.1,2.1,786,47.5,2.1,128.3146,671222
+South freight siding,Agile,PASS,1.3423,11.0,2.0,2.0,1266,25.9083,2.0,116.0,744280
+South freight siding,Precision,PASS,1.3423,11.0,2.0,2.0,1266,25.9083,2.0,116.0,744280
+South freight wagon slot,Agile,PASS,1.3423,11.0,2.0,2.0,1397,114.0,2.0,17.0833,738749
+South freight wagon slot,Precision,PASS,1.3423,11.0,2.0,2.0,1397,114.0,2.0,17.0833,738749
+Southwest workshop,Agile,PASS,2.1557,11.0,2.3,2.3,1877,-91.0,2.3,58.0,7273
+Southwest workshop,Precision,PASS,2.1557,11.0,2.3,2.3,1877,-91.0,2.3,58.0,7273
+Transfer bridge through both doors,Agile,PASS,0.9657,9.0,7.2,7.2,1707,88.6,7.2,-14.2375,660876
+Transfer bridge through both doors,Precision,PASS,0.9657,9.0,7.2,7.2,1707,88.6,7.2,-14.2375,660876
+West deck lower,Agile,PASS,1.0657,11.0,2.3,2.3,2444,-93.2479,2.3,26.5,680658
+West deck lower,Precision,PASS,1.0657,11.0,2.3,2.3,2444,-93.2479,2.3,26.5,680658
+West deck upper,Agile,PASS,1.9257,11.0,12.6,12.6,2444,-139.4937,12.6,35.5,679610
+West deck upper,Precision,PASS,1.9257,11.0,12.6,12.6,2444,-139.4937,12.6,35.5,679610
+West gantry to dome,Agile,PASS,1.8002,14.0,2.0,2.0,2915,-125.0,2.0,0.0,674222
+West gantry to dome,Precision,PASS,1.8002,14.0,2.0,2.0,2915,-125.0,2.0,0.0,674222
+West workshop,Agile,PASS,2.1557,11.0,2.3,2.3,2357,-143.0,2.3,-28.0,8736
+West workshop,Precision,PASS,2.1557,11.0,2.3,2.3,2357,-143.0,2.3,-28.0,8736

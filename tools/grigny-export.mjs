@@ -14,7 +14,7 @@ const digest=b=>createHash('sha256').update(b).digest('hex')
 const json=async file=>JSON.parse(await readFile(join(root,file),'utf8'))
 
 async function assets(family,scanFile,maskFile){
-  const refined=family==='refine'
+  const refined=family==='refine'||family==='finish'
   // Reuse the original environment kit with a different scene factory.
   // Fail on incompatible revisions of world.mjs instead of silently mixing maps.
   const substitutions=[
@@ -110,8 +110,8 @@ async function capture(browser,resources,spot,stage){
 }
 
 export async function exportGrigny(family,args=process.argv.slice(2)){
-  assert.ok(family==='refine'||family==='reality')
-  const refined=family==='refine'
+  assert.ok(family==='refine'||family==='finish'||family==='reality')
+  const refined=family==='refine'||family==='finish'
   const usage='node '+family+'/export.mjs <source.glb> <output-directory>'+(refined?' <scan.mask>':'')
   if(args[0]==='--help'){console.log(usage);return}
   if(args.length!==(refined?3:2))throw Error(usage)
