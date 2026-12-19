@@ -87,8 +87,8 @@ namespace RedLineFPV
     };
     constexpr const TCHAR* BlurNames[]={TEXT("OFF"),TEXT("LIGHT"),TEXT("CINEMATIC")};
     constexpr const TCHAR* Models[]={TEXT("V5   LOADED"),TEXT("V4.1"),TEXT("V1   ROTOR DRAG"),TEXT("V4   CLASSIC"),TEXT("BLENDED")};
-    constexpr const TCHAR* FlightKey=TEXT("RedLineFPV.Flight50");
-    int32 Detail=1;
+    constexpr const TCHAR* FlightKey=TEXT("RedLineFPV.Flight501");
+    int32 Detail=0;
     void ApplyDetail()
     {
         // Leave the editor's own viewport settings alone during PIE.
@@ -155,7 +155,7 @@ struct FRedLineFPVState
     rl::Vec3 SafePoint{};
     void Configure()
     {
-        int32 Model=0, Rates=4, TiltOffset=0;
+        int32 Model=0, Rates=2, TiltOffset=10;
         if(!bProof && GConfig)
         {
             GConfig->GetInt(RedLineFPV::FlightKey,TEXT("Volume"),Volume,GGameUserSettingsIni);
@@ -175,7 +175,7 @@ struct FRedLineFPVState
         Sim.cfg.tilt=FMath::Clamp(TiltOffset,-10,25);
         RedLineFPV::Detail=FMath::Clamp(RedLineFPV::Detail,0,2);
         ViewAngle=FMath::IsFinite(ViewAngle)?FMath::Clamp(ViewAngle,80.f,135.f):110.f;
-        Sim.cfg.profile=Rates>=0 && Rates<5 ? Rates : 4;
+        Sim.cfg.profile=Rates>=0 && Rates<5 ? Rates : 2;
         ApplyModel(Model>=0 && Model<5 ? Model : 0);
     }
     int32 ModelIndex() const { return Sim.cfg.planted?0:Sim.cfg.refined?1:Sim.cfg.classic?3:Sim.cfg.blended?4:2; }
@@ -380,7 +380,7 @@ void ARedLineFPVPilot::BeginPlay()
         if(Pilot->bProof)
         {
             Pilot->ProofStarted=FPlatformTime::Seconds();
-            RedLineFPV::Detail=2;
+            if(!Pilot->bProofMenu)RedLineFPV::Detail=2;
         }
         else Pilot->Radio.Poll();
         Pilot->Configure();
@@ -389,6 +389,7 @@ void ARedLineFPVPilot::BeginPlay()
         Pilot->CameraSettings(*Camera,false);
         Pilot->Sim.cfg.usb=Pilot->Radio.bReady;
         Pilot->Reset();
+        if(!Pilot->bProof || Pilot->bProofMenu)Pilot->Light.Set(GetWorld(),1);
         if(!Pilot->bProof)Pilot->Sound.Start(this,FlightSpeaker,FlightWave);
         SetActorLocationAndRotation(RedLineFPV::Position(Pilot->Sim.pos),RedLineFPV::Attitude(Pilot->Sim));
         UE_LOG(LogTemp,Display,TEXT("RedLineFPV initialized with %d solids and %d launches"),static_cast<int32>(Pilot->Solids.size()),Pilot->Pads.Num());
@@ -519,7 +520,7 @@ void ARedLineFPVPilot::Tick(float DeltaSeconds)
         if(Test==91 && !S.Radio.bReady && (S.Radio.Stage!=0 || !S.bPaused))
             UE_LOG(LogTemp,Fatal,TEXT("Calibration gate skipped"));
         if(Test==100){S.Radio.Disconnect();Config.usb=false;S.bKeyboardSelected=true;S.Reset();}
-        if(Test==101 && (S.ModelIndex()!=0 || !Config.refined || !Config.planted || Config.profile!=4 || S.Blur!=1 || S.ViewAngle!=110.f))
+        if(Test==101 && (S.ModelIndex()!=0 || !Config.refined || !Config.planted || Config.profile!=2 || S.Blur!=1 || S.ViewAngle!=110.f || S.Sim.tilt()!=30 || S.Light.Look!=1 || RedLineFPV::Detail!=0 || S.Pad!=0))
             UE_LOG(LogTemp,Fatal,TEXT("Wrong practice defaults"));
         if(Test==114)
         {
@@ -564,7 +565,7 @@ void ARedLineFPVPilot::Tick(float DeltaSeconds)
         if(Test>=226 && Test<=230)Activated=EKeys::P;
         if(Test>=227 && Test<=231)
         {
-            static constexpr int32 ExpectedProfile[]={0,3,1,2,4};
+            static constexpr int32 ExpectedProfile[]={4,0,3,1,2};
             if(Config.profile!=ExpectedProfile[Test-227])
                 UE_LOG(LogTemp,Fatal,TEXT("Rate profile switch failed at %d"),Test);
         }
@@ -573,7 +574,7 @@ void ARedLineFPVPilot::Tick(float DeltaSeconds)
             UE_LOG(LogTemp,Fatal,TEXT("Model and shutter control failed"));
         if(Test==145&&(S.ModelIndex()!=0 || !Config.refined || !Config.planted || S.Blur!=1))
             UE_LOG(LogTemp,Fatal,TEXT("Practice options cycling failed"));
-        if(Test==96||Test==118||Test==124||Test==138||Test==160||Test==188||Test==210||Test==232)
+        if(Test==96||Test==101||Test==124||Test==138||Test==160||Test==188||Test==210||Test==232)
             FScreenshotRequest::RequestScreenshot(false);
         if(Test==110||Test==250)Activated=EKeys::Enter;
         if(Test==132||Test==171||Test==198||Test==218)Activated=EKeys::Escape;
@@ -589,8 +590,8 @@ void ARedLineFPVPilot::Tick(float DeltaSeconds)
         if((Test==115&&(S.bPaused||!S.bPlaying))||(Test==138&&!S.bPaused)||
            (Test==160&&!S.bReplay)||(Test==176&&(S.bReplay||!S.bPaused))||
            (Test==188&&!S.bExitPrompt)||(Test==202&&S.bExitPrompt)||
-           (Test==210&&(S.ViewAngle!=105.f||Config.tilt!=1))||
-           (Test==215&&S.bPaused)||(Test==232&&(!S.bPaused||S.Pad!=1||Config.profile!=4))||
+           (Test==210&&(S.ViewAngle!=105.f||Config.tilt!=11))||
+           (Test==215&&S.bPaused)||(Test==232&&(!S.bPaused||S.Pad!=1||Config.profile!=2))||
            (Test==249&&!S.bExitPrompt)||Test>280)
             UE_LOG(LogTemp,Fatal,TEXT("Failed menu test tick %d"),Test);
     }

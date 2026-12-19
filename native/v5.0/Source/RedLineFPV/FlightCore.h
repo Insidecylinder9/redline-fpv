@@ -278,7 +278,7 @@ struct Flight {
     }
 
     bool assisted() const { return !cfg.usb && cfg.assist; }
-    double tilt() const { return (assisted() ? 8 : cfg.profile == 1 ? 10 : 20) + cfg.tilt; }
+    double tilt() const { return (assisted() && cfg.profile != 2 ? 8 : cfg.profile == 1 ? 10 : 20) + cfg.tilt; }
     void setGod(bool on) {
         cfg.god = on;
         if (on) crash = 0;

@@ -18,7 +18,9 @@ One untimed practice site for Windows x64. Extract everything and open **RedLine
 
 ### Flight feel
 
-The default 750 g five-inch 6S uses **V5 Loaded** with **Planted**. At 20% of normalized roll travel the command is about 33°/s. At half travel it is 110°/s and full travel remains 458°/s. The response varies smoothly through center. Throttle changes near level hover are about 20% gentler. Low, hover and full throttle remain fixed. The model increases roll and pitch inertia and retains V4.1's motor-dependent drag. Gravity is 9.80665 m/s².
+V5.0.1 opens at Traverse with the 750 g 5-inch Bando Thrasher, Agile sticks and V5 Loaded physics. God mode and the flight display start on. The view uses Midday, Low Latency, Light blur, 30° tilt and 110° FOV. Upgrading starts fresh flight preferences and keeps your saved radio calibration.
+
+Press **P** once for **Planted**. At 20% of normalized roll travel the command is about 33°/s. At half travel it is 110°/s and full travel remains 458°/s. The response varies smoothly through center. Throttle changes near level hover are about 20% gentler. Low, hover and full throttle remain fixed. The model increases roll and pitch inertia and retains V4.1's motor-dependent drag. Gravity is 9.80665 m/s².
 
 The camera follows the aircraft. In radio acro, centering the rotation sticks stops rotation while the quad stays banked. Carry continues until opposing thrust and drag slow it. The keyboard starts assisted. Use **A** while paused to change keyboard assist.
 
@@ -26,7 +28,7 @@ The camera follows the aircraft. In radio acro, centering the rotation sticks st
 
 ### Picture and sound
 
-Balanced starts at reduced internal resolution for smoother flying. **L** selects Cinematic or Low Latency. If inputs feel late, try Low Latency before changing rates. **M** changes the shutter effect. **U** changes the synthesized motor and wind level. Sound follows the four rotor speeds and nearby roof enclosure. The motor timbre, surface lift, wake and simulated voltage drop are estimates.
+Low Latency starts at reduced internal resolution. **L** cycles through Balanced, Cinematic and Low Latency. If inputs feel late, try Low Latency before changing rates. **M** changes the shutter effect. **U** changes the synthesized motor and wind level. Sound follows the four rotor speeds and nearby roof enclosure. The motor timbre, surface lift, wake and simulated voltage drop are estimates.
 
 ### About the site
 

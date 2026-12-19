@@ -1,6 +1,6 @@
 # Fly RedLine FPV
 
-**[Download V5 for Windows x64](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/RedLine-FPV-V5-Pilot-Windows-x64.zip)** · [Earlier builds](https://github.com/Insidecylinder9/redline-fpv/releases) · [Browser instructions](PLAY.txt)
+**[Download V5 for Windows x64](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.1/RedLine-FPV-V5-Pilot-Windows-x64.zip)** · [Earlier builds](https://github.com/Insidecylinder9/redline-fpv/releases) · [Browser instructions](PLAY.txt)
 
 ## Installation
 
@@ -8,7 +8,7 @@
 2. Right-click the ZIP and choose **Extract All**. Read the included [player terms](PLAYER-TERMS.txt). Open the extracted folder and run **RedLineFPV.exe**. Keep its folders together.
 3. If Windows reports a missing VC runtime, install the [Microsoft Visual C++ x64 Redistributable](https://aka.ms/vc14/vc_redist.x64.exe) from Microsoft. The Windows edition targets x64 PCs with DirectX 12 graphics. No Steam, Epic or Unreal installation is required.
 
-To check a download, open PowerShell in the folder containing the ZIP. Compare the result against **SHA256SUMS.txt** from the [V5 release](https://github.com/Insidecylinder9/redline-fpv/releases/tag/v5.0.0).
+To check a download, open PowerShell in the folder containing the ZIP. Compare the result against **SHA256SUMS.txt** from the [V5 release](https://github.com/Insidecylinder9/redline-fpv/releases/tag/v5.0.1).
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\RedLine-FPV-V5-Pilot-Windows-x64.zip
@@ -29,7 +29,7 @@ Confirmed profiles are saved locally when Windows can identify one matching radi
 
 ## Your first flight in V5
 
-Choose **01 / 08 · Traverse** and the **5″ Bando Thrasher**. Follow the [recommended starting settings](../README.md#recommended-starting-settings) for **Agile** stick feel and **V5 Loaded** physics. Lower throttle, center the other sticks and press **Enter**. Raise throttle gently and follow the turntable toward an open bay.
+V5.0.1 starts with **01 / 08 · Traverse** and the **5″ Bando Thrasher**. Follow the [recommended starting settings](../README.md#recommended-starting-settings) for **Agile** stick feel and **V5 Loaded** physics. Lower throttle, center the other sticks and press **Enter**. Raise throttle gently and follow the turntable toward an open bay.
 
 With a radio you fly in acro. Centering the sticks stops rotation and holds your current attitude. Use a small opposite input to level out. On keyboard, assist starts enabled. Use **W/S** to climb or descend, **A/D** to yaw and the arrows to pitch and roll.
 
@@ -39,7 +39,7 @@ Practice is untimed. You can land and lift off again. God mode starts on so you 
 
 [Full controls, settings and eight practice routes](../native/v5.0/README.md) · [Quick reference](../native/v5.0/START%20HERE.txt)
 
-Press **J** to switch input, **C** to calibrate a connected radio or **A** to toggle keyboard assist. Use **L** to cycle Balanced, Cinematic and Low Latency. **U** changes volume.
+Press **J** to switch input, **C** to calibrate a connected radio or **A** to toggle keyboard assist. Use **L** to cycle from Low Latency through Balanced and Cinematic. **U** changes volume.
 
 ## Using a Pocket in the older 2.1 build
 

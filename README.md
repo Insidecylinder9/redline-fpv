@@ -1,6 +1,6 @@
-# RedLine FPV · V5 Pilot
+# RedLine FPV · V5 Pilot · 5.0.1
 
-**[Download V5 for Windows x64 · 790 MB](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/RedLine-FPV-V5-Pilot-Windows-x64.zip)**  ·  [Controller setup](docs/PLAY.md)  ·  [Flight video · MP4, 14 seconds](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/RedLine-FPV-V5-Pilot.mp4)
+**[Download V5 for Windows x64 · 790 MB](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.1/RedLine-FPV-V5-Pilot-Windows-x64.zip)**  ·  [Controller setup](docs/PLAY.md)  ·  [Flight video · MP4, 14 seconds](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.1/RedLine-FPV-V5-Pilot.mp4)
 
 **Start with V5 for flight testing.** Compare graphics, physics and quad sizes in one build and tell us how closely it matches your real quad. V1–V4 are milestones in the project's history. Earlier public downloads are kept for posterity so you can see how RedLine FPV evolved. V4 was a private development build.
 
@@ -8,7 +8,7 @@
 
 Practice FPV in the abandoned roundhouse at Grigny, France. Pick one of eight launch points, dive through the workshops and fly back under the dome. Free flight is untimed, with no racing or scoring. God mode starts on so you can land, crash and keep practicing.
 
-[![Download the V5 flight video. The quad crosses the turntable under the Grigny dome.](docs/images/turntable50.jpg)](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/RedLine-FPV-V5-Pilot.mp4)
+[![Download the V5 flight video. The quad crosses the turntable under the Grigny dome.](docs/images/turntable50.jpg)](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.1/RedLine-FPV-V5-Pilot.mp4)
 
 ## Start flying
 
@@ -19,11 +19,11 @@ Practice FPV in the abandoned roundhouse at Grigny, France. Pick one of eight la
 
 **No radio?** Press **Esc** during setup for keyboard assist. Use **W/S** for lift, **A/D** for yaw and the arrow keys for pitch and roll.
 
-The free Windows build is unsigned. It requires DirectX 12 and the Microsoft Visual C++ x64 runtime. No Steam or Epic login is needed. [Player terms](docs/PLAYER-TERMS.txt) · [SHA-256 checksums](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/SHA256SUMS.txt) · [Troubleshooting](docs/PLAY.md)
+The free Windows build is unsigned. It requires DirectX 12 and the Microsoft Visual C++ x64 runtime. No Steam or Epic login is needed. [Player terms](docs/PLAYER-TERMS.txt) · [SHA-256 checksums](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.1/SHA256SUMS.txt) · [Troubleshooting](docs/PLAY.md)
 
 ## Recommended starting settings
 
-For your first radio test, I recommend this setup at **La Rotonde, Grigny**. Open the menu with **Esc** and match the values below. V5 starts with Planted stick feel and Balanced graphics on a fresh install. Select **Agile** and **Low Latency** for this test.
+**V5.0.1 starts with these settings.** Upgrading resets flight preferences once and keeps saved radio calibration. Connect a calibrated USB radio for USB Acro.
 
 | Setting | Recommended value | Menu key |
 | --- | --- | --- |
@@ -48,8 +48,8 @@ Only press a key if you need to change its setting. If physics shows Blended on 
 
 ## What's new in V5
 
-- **Gentler five-inch handling.** V5 Loaded and Planted are the defaults. Half-stick roll drops from 140°/s to 110°/s compared with Precision, while full stick remains 458°/s. Throttle is gentler near hover.
-- **A more detailed La Rotonde.** Revised lighting, damp concrete, worn paint, workshop hardware and a rail valley surround the scanned turntable. [Download the offline video, stick display and nine V3/V5 comparisons](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/RedLine-FPV-V5-Pilot-Flight-Review.zip). Extract it and open **Review.html**.
+- **Gentler five-inch handling.** V5 Loaded starts with Agile. Press **P** once to try Planted. Half-stick roll drops from 140°/s to 110°/s compared with Precision, while full stick remains 458°/s. Throttle is gentler near hover.
+- **A more detailed La Rotonde.** Revised lighting, damp concrete, worn paint, workshop hardware and a rail valley surround the scanned turntable. [Download the offline video, stick display and nine V3/V5 comparisons](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.1/RedLine-FPV-V5-Pilot-Flight-Review.zip). Extract it and open **Review.html**.
 - **Motor and wind audio.** Four simulated motor speeds drive the sound, with reflections under the dome. Press **U** in the menu for volume or mute.
 - **Practice controls.** Mark a line with **B**, return with **F**, rewind with **T** or replay with **V**. The ceiling is 400 ft above the yard.
 
@@ -61,7 +61,7 @@ The turntable and cab adapt [David SEVE’s Grigny scan](https://sketchfab.com/3
 
 ## Develop V5
 
-[Browse the C++ code](native/v5.0/Source/RedLineFPV) or [download the complete Unreal Engine 5.9 project](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/RedLine-FPV-V5-Pilot-UE59-Source.zip) with the map and assets. Follow [BUILD.txt](native/v5.0/BUILD.txt) in the extracted project. GitHub's automatic source archives omit the large game assets.
+[Browse the C++ code](native/v5.0/Source/RedLineFPV) or [download the complete Unreal Engine 5.9 project](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.1/RedLine-FPV-V5-Pilot-UE59-Source.zip) with the map and assets. Follow [BUILD.txt](native/v5.0/BUILD.txt) in the extracted project. GitHub's automatic source archives omit the large game assets.
 
 ## Version archive
 

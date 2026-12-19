@@ -1,10 +1,9 @@
 REDLINE FPV   /   V5 PILOT   /   LA ROTONDE
 
 The 14-second film was rendered by the Windows Shipping player on ICNINE.
-This is a simulated flight in Cinematic quality. Initial radio flight uses
-Balanced. The film uses a 13-degree camera tilt, 110-degree horizontal
+This is a simulated flight in Cinematic quality. The film predates V5.0.1, which starts in Low Latency. The film uses a 13-degree camera tilt, 110-degree horizontal
 field of view and light motion blur. For this view on the radio, decrease
-the default camera tilt seven steps and select Cinematic with L.
+the default camera tilt 17 steps and select Cinematic with L.
 The flight starts in motion at the west gantry. A controller follows a
 target by issuing normalized stick commands to the same 480 Hz model.
 Flight.csv contains those commands, attitude-independent position and

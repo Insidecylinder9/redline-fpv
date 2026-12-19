@@ -6,6 +6,8 @@ the Engine and RedLineFPV folders. No Unreal Editor or Epic login needed.
 Windows x64, DirectX 12 and the Microsoft Visual C++ x64 runtime are
 required. The pilot build is unsigned. Read PLAYER-TERMS.txt.
 
+V5.0.1 opens at Traverse with the 750 g 5-inch Bando Thrasher, Agile sticks and V5 Loaded physics. God mode and the flight display start on. The view uses Midday, Low Latency, Light blur, 30° tilt and 110° FOV. Upgrading starts fresh flight preferences and keeps your saved radio calibration.
+
 FIRST FLIGHT
 Power off any real aircraft. Connect your transmitter by USB data cable.
 Choose USB Joystick on your radio. A matching saved profile loads on
@@ -30,15 +32,15 @@ H            Toggle flight display
 Keyboard     Arrows pitch and roll. W and S lift. A and D yaw.
 
 PAUSED SETTINGS
-P   Stick feel. Start with Planted. Precision is one press away.
+P   Stick feel. Agile starts selected. Press once for Planted.
 K   Physics. V5 Loaded is the new five-inch model. To compare with V4.1
-    from initial defaults, press K once and P once. K twice and P once
+    from initial defaults, press K once. K twice and P twice
     selects V1 Rotor Drag and Precision from the same defaults.
 Q   Quad size. P and Q reset to the selected launch.
 O   Temporary battery sag for V5 or V4.1 five-inch. Starts off.
 U   Motor sound volume including mute
-L   Graphics. Balanced is the default. Press once for Cinematic and
-    twice for Low Latency from Balanced.
+L   Graphics. Low Latency starts selected. Press once for Balanced and
+    twice for Cinematic.
 Y   Daylight             M   Motion blur
 Left / right   Field of view       Up / down   Camera tilt
 
