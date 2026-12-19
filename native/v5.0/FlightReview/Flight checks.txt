@@ -1,0 +1,307 @@
+REDLINE FPV   /   V5 PILOT   /   LA ROTONDE
+
+The 14-second film was rendered by the Windows Shipping player on ICNINE.
+This is a simulated flight in Cinematic quality. Initial radio flight uses
+Balanced. The film uses a 13-degree camera tilt, 110-degree horizontal
+field of view and light motion blur. For this view on the radio, decrease
+the default camera tilt seven steps and select Cinematic with L.
+The flight starts in motion at the west gantry. A controller follows a
+target by issuing normalized stick commands to the same 480 Hz model.
+Flight.csv contains those commands, attitude-independent position and
+clearance per frame. There is no camera stabilization, retiming or grade.
+The sound is a separate deterministic render of the motor and wind code
+driven by the same sequence. No live radio or camera recording is included.
+
+WHAT CHANGED
+One site with eight launches. Grigny's radial floor, walls, metal, cab
+and paint now use a revised exposure, photographic sky and native shaders.
+93 material instances were rebound across 14 master materials.
+New hardware and scattered masonry in eight workshop blocks add 33,945
+non-degenerate collision faces. More distant scenery is visual only,
+starting beyond the practice volume. Parts of the 400-foot panorama
+remain simplified at altitude. See CREDITS.txt for source attribution.
+
+V5 preserves V4.1's 750 g mass, 239 mm frame, rotor-dependent drag and
+9.80665 m/s² gravity. I increased the effective pitch, roll and yaw
+inertias by 10.5%, 10% and 5.5% respectively as a tuning choice reflecting
+a wider distribution of the load. Planted gently softens the center of
+each stick and retains the Precision endpoints. Around level hover the
+throttle command slope is 0.80 versus 1.00. No blanket stick delay.
+Roll at 20% travel is reduced 26.9%, half travel 21%, full travel unchanged.
+The values are simulator tuning choices. They are not a real pilot fit.
+
+REFERENCE CHECKS
+MikyFpv, FPV Freestyle One Pack
+https://www.youtube.com/watch?v=tQiC4ffdFeM&t=17s
+A prior review in the project noted a bank reversal around 0:17 to 0:19.
+The description identifies a 750 g five-inch and a side stick camera.
+Datfpv, 5-inch Apex bando
+https://www.youtube.com/watch?v=wqTIu0ptivs&t=20s
+The earlier review identifies a steep dive transition at about 0:20 to 0:22.
+These motivate testing reverse banking and rotation at low power. Direct
+video playback was unavailable during this pass. No timing constant or
+weight was estimated from edited clips.
+Betaflight reference for rates and center sensitivity
+https://betaflight.com/docs/wiki/guides/current/Rate-Calculator
+
+The stored real-flight 16p-trackRATM stick and gyro excerpt shows rotation
+changing direction while speed is sustained. It involved a racing aircraft
+with 5.1 inch props. It informed direction and timing checks only. No attempt
+was made to copy its full racing rates into the loaded freestyle model.
+TII Racing, Race Against the Machine, v3.0.0 and On Your Own extension
+https://github.com/tii-racing/drone-racing-dataset/releases/tag/v3.0.0
+https://doi.org/10.1109/LRA.2024.3371288
+https://doi.org/10.1109/LRA.2026.3653405
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Analysis changes include filtering, sign alignment and summary values.
+The 10 Hz Liftoff simulator studies from V4.1 remain secondary references.
+
+TEST SCOPE
+The packaged executable went through the menu checks, virtual calibration
+gate, 8 launches, physics and rates, boundary return, replay and normal exit.
+The saved Pocket identity matched the Windows device cache. 704 simulated
+axis samples passed. The actual Pocket was disconnected. Live latency,
+direction, perceived weight and performance on other PCs need playtesting.
+The line checks use individually trimmed control sequences for each preset,
+and test controlled passes through the map. Flight tests measure handling
+and geometry separately from the rendering speed of this film.
+
+Response
+feel.cpp
+PASS 5s hover 32.699% throttle. Pinned zero / hover / full, continuous response.
+V4.1 roll 20.000% target 45.374 measured 45.374 deg/s, 90% 27.083 ms, bank after centering 11.343 deg
+V4.1 roll 50.000% target 139.583 measured 139.583 deg/s, 90% 29.167 ms, bank after centering 34.896 deg
+V4.1 roll 100.000% target 457.778 measured 457.778 deg/s, 90% 45.833 ms, bank after centering 114.444 deg
+V5   roll 20.000% target 33.177 measured 33.177 deg/s, 90% 31.250 ms, bank after centering 8.294 deg
+V5   roll 50.000% target 110.270 measured 110.271 deg/s, 90% 31.250 ms, bank after centering 27.568 deg
+V5   roll 100.000% target 457.778 measured 457.778 deg/s, 90% 45.833 ms, bank after centering 114.444 deg
+PASS reversal 0.000% throttle, rotation crosses zero after 27.083 ms. Forward 10.022 m/s
+PASS reversal 10.000% throttle, rotation crosses zero after 25.000 ms. Forward 9.923 m/s
+PASS reversal 32.699% throttle, rotation crosses zero after 18.750 ms. Forward 9.699 m/s
+PASS reversal 80.000% throttle, rotation crosses zero after 18.750 ms. Forward 8.837 m/s
+PASS
+
+8 starts and contacts
+pilot_launches.cpp
+Loaded 1683949 of 1683949 triangles. Five-inch collision radius 0.18430 m
+PASS landing god=1 center Y=0.14441 m, settled range=0.11012 mm, peak speed=0.03524 m/s, after takeoff Y=0.91945 m, crash=0
+PASS wall god=1 contact R=56.53151 m, rebound=-2.37164 m/s, final R=55.42239 m, impacts=1, crash=0, steps=360
+PASS landing god=0 center Y=0.14441 m, settled range=0.11012 mm, peak speed=0.03524 m/s, after takeoff Y=0.91945 m, crash=0
+PASS wall god=0 contact R=56.53151 m, rebound=-2.37164 m/s, final R=56.53151 m, impacts=1, crash=1, steps=122
+PASS Traverse keyboard gap=1.53705 m, USB gap=0.01464 m, settled Y=0.01633 m, lift=0.41619 m, crash=0
+PASS West bay keyboard gap=1.30570 m, USB gap=0.01500 m, settled Y=0.14445 m, lift=0.41552 m, crash=0
+PASS Apron keyboard gap=1.45570 m, USB gap=0.01500 m, settled Y=0.14445 m, lift=0.41552 m, crash=0
+PASS Cab side keyboard gap=1.72079 m, USB gap=0.02667 m, settled Y=0.17872 m, lift=0.41437 m, crash=0
+PASS East bridge keyboard gap=1.48020 m, USB gap=0.01500 m, settled Y=0.19995 m, lift=0.41552 m, crash=0
+PASS North shaft keyboard gap=1.35020 m, USB gap=0.01500 m, settled Y=0.19995 m, lift=0.41552 m, crash=0
+PASS West gantry keyboard gap=1.38020 m, USB gap=0.01500 m, settled Y=0.19995 m, lift=0.41552 m, crash=0
+PASS Boiler house keyboard gap=1.42570 m, USB gap=0.01500 m, settled Y=0.14445 m, lift=0.41552 m, crash=0
+
+36 yard lines × 2 stick profiles
+pilot_yard.cpp
+Triangles 1683949 / 1683949  V5 750 g five-inch USB acro, God OFF, 480 Hz, radius 0.1843 m
+Planted response
+PASS East transfer underpass to dome   gap=1.8002 m at (108.0000,2.0000,0.0000) face=669027  ticks=2435 peak=14.0000 m/s y=2.0000..2.0000
+PASS Transfer bridge through both doors   gap=0.9657 m at (88.6000,7.2000,-14.2375) face=660876  ticks=1707 peak=9.0000 m/s y=7.2000..7.2000
+PASS East mill north floor   gap=1.2007 m at (71.8729,2.0000,-17.0000) face=782288  ticks=1615 peak=11.0000 m/s y=2.0000..2.0000
+PASS East mill south floor   gap=1.2007 m at (71.8729,2.0000,17.0000) face=785504  ticks=1615 peak=11.0000 m/s y=2.0000..2.0000
+PASS North factory dive + south pullout   gap=1.7973 m at (2.0004,1.9971,-88.7527) face=666735  ticks=2564 peak=10.0075 m/s y=1.9971..21.0000
+PASS Factory south door   gap=1.8002 m at (2.0000,2.0000,-67.9958) face=666735  ticks=982 peak=11.0000 m/s y=2.0000..2.0000
+PASS Factory middle floor   gap=1.7407 m at (2.0000,6.8000,-73.0188) face=665283  ticks=1921 peak=11.0000 m/s y=6.8000..6.8000
+PASS Factory upper floor   gap=1.7407 m at (2.0000,11.6000,-73.0188) face=665811  ticks=1921 peak=11.0000 m/s y=11.6000..11.6000
+PASS Factory cross aisle   gap=1.8002 m at (4.9812,2.0000,-90.5000) face=666735  ticks=1615 peak=11.0000 m/s y=2.0000..2.0000
+PASS Boiler stacks to aisle   gap=2.2507 m at (52.7492,2.5000,68.7441) face=671496  ticks=1280 peak=12.0000 m/s y=2.5000..2.5000
+PASS Boiler stacks upper gap   gap=1.2307 m at (62.8242,5.8000,81.8741) face=748085  ticks=1280 peak=12.0000 m/s y=5.8000..5.8000
+PASS West gantry to dome   gap=1.8002 m at (-125.0000,2.0000,0.0000) face=674222  ticks=2915 peak=14.0000 m/s y=2.0000..2.0000
+PASS Gantry overhead gap   gap=1.1357 m at (-119.2500,5.0000,0.0000) face=755488  ticks=1746 peak=11.0000 m/s y=5.0000..5.0000
+PASS West workshop   gap=2.1557 m at (-88.9854,2.3000,-28.0000) face=8760  ticks=2357 peak=11.0000 m/s y=2.3000..2.3000
+PASS Southwest workshop   gap=2.1557 m at (-91.0000,2.3000,101.0146) face=5893  ticks=1877 peak=11.0000 m/s y=2.3000..2.3000
+PASS Crane between legs   gap=5.8557 m at (-92.0000,6.0000,-61.9896) face=8821  ticks=1135 peak=11.0000 m/s y=6.0000..6.0000
+PASS Silo gap   gap=2.8657 m at (-50.0000,8.0000,111.9917) face=796787  ticks=830 peak=11.0000 m/s y=8.0000..8.0000
+PASS West deck lower   gap=0.8993 m at (-93.0188,2.3000,26.5000) face=1672671  ticks=2444 peak=11.0000 m/s y=2.3000..2.3000
+PASS West deck upper   gap=1.9257 m at (-90.5208,12.6000,35.5000) face=679791  ticks=2444 peak=11.0000 m/s y=12.6000..12.6000
+PASS North deck   gap=0.8967 m at (-33.0188,7.5000,-101.5000) face=1675339  ticks=2182 peak=11.0000 m/s y=7.5000..7.5000
+PASS North freight wagon slot   gap=1.3423 m at (114.0000,2.0000,-18.8937) face=728897  ticks=1397 peak=11.0000 m/s y=2.0000..2.0000
+PASS North freight siding   gap=1.3423 m at (24.0750,2.0000,-116.0000) face=734297  ticks=1266 peak=11.0000 m/s y=2.0000..2.0000
+PASS North freight east shed   gap=2.3797 m at (132.0000,2.6000,-52.1917) face=660122  ticks=2095 peak=11.0000 m/s y=2.6000..2.6000
+PASS North freight east wall gap   gap=1.8797 m at (138.6979,2.1000,-27.5000) face=660122  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS North freight east second gap   gap=1.8797 m at (138.6979,2.1000,-41.5000) face=660122  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS North freight outer second gap   gap=1.8797 m at (33.5000,2.1000,-141.6979) face=663566  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS North freight outer shed   gap=1.4322 m at (20.0000,2.6000,-135.0000) face=666886  ticks=2095 peak=11.0000 m/s y=2.6000..2.6000
+PASS North freight outer wall gap   gap=1.8797 m at (47.5000,2.1000,-141.6979) face=663566  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS South freight wagon slot   gap=1.3423 m at (114.0000,2.0000,17.0833) face=738749  ticks=1397 peak=11.0000 m/s y=2.0000..2.0000
+PASS South freight siding   gap=1.3423 m at (25.9083,2.0000,116.0000) face=744280  ticks=1266 peak=11.0000 m/s y=2.0000..2.0000
+PASS South freight east shed   gap=2.3797 m at (132.0000,2.6000,52.1917) face=668751  ticks=2095 peak=11.0000 m/s y=2.6000..2.6000
+PASS South freight east wall gap   gap=1.8797 m at (138.6979,2.1000,34.5000) face=668750  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS South freight east second gap   gap=1.8797 m at (138.6979,2.1000,20.5000) face=668750  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS South freight outer second gap   gap=1.8797 m at (33.5000,2.1000,141.6979) face=671223  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS South freight outer shed   gap=2.3797 m at (65.1917,2.6000,135.0000) face=671223  ticks=2095 peak=11.0000 m/s y=2.6000..2.6000
+PASS South freight outer wall gap   gap=1.8797 m at (47.5000,2.1000,141.6979) face=671223  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+Precision response
+PASS East transfer underpass to dome   gap=1.8002 m at (108.0000,2.0000,0.0000) face=669027  ticks=2435 peak=14.0000 m/s y=2.0000..2.0000
+PASS Transfer bridge through both doors   gap=0.9657 m at (88.6000,7.2000,-14.2375) face=660876  ticks=1707 peak=9.0000 m/s y=7.2000..7.2000
+PASS East mill north floor   gap=1.2007 m at (71.8729,2.0000,-17.0000) face=782288  ticks=1615 peak=11.0000 m/s y=2.0000..2.0000
+PASS East mill south floor   gap=1.2007 m at (71.8729,2.0000,17.0000) face=785504  ticks=1615 peak=11.0000 m/s y=2.0000..2.0000
+PASS North factory dive + south pullout   gap=1.7973 m at (2.0004,1.9971,-88.7527) face=666735  ticks=2564 peak=10.0075 m/s y=1.9971..21.0000
+PASS Factory south door   gap=1.8002 m at (2.0000,2.0000,-90.5000) face=666735  ticks=982 peak=11.0000 m/s y=2.0000..2.0000
+PASS Factory middle floor   gap=1.7407 m at (2.0000,6.8000,-107.9896) face=665246  ticks=1921 peak=11.0000 m/s y=6.8000..6.8000
+PASS Factory upper floor   gap=1.7407 m at (2.0000,11.6000,-107.9896) face=665774  ticks=1921 peak=11.0000 m/s y=11.6000..11.6000
+PASS Factory cross aisle   gap=1.8002 m at (-2.9937,2.0000,-90.5000) face=666734  ticks=1615 peak=11.0000 m/s y=2.0000..2.0000
+PASS Boiler stacks to aisle   gap=2.2507 m at (62.9155,2.5000,81.9931) face=671499  ticks=1280 peak=12.0000 m/s y=2.5000..2.5000
+PASS Boiler stacks upper gap   gap=1.2307 m at (62.6872,5.8000,81.6956) face=748084  ticks=1280 peak=12.0000 m/s y=5.8000..5.8000
+PASS West gantry to dome   gap=1.8002 m at (-125.0000,2.0000,0.0000) face=674222  ticks=2915 peak=14.0000 m/s y=2.0000..2.0000
+PASS Gantry overhead gap   gap=1.1357 m at (-119.2500,5.0000,0.0000) face=755488  ticks=1746 peak=11.0000 m/s y=5.0000..5.0000
+PASS West workshop   gap=2.1557 m at (-143.0000,2.3000,-28.0000) face=8736  ticks=2357 peak=11.0000 m/s y=2.3000..2.3000
+PASS Southwest workshop   gap=2.1557 m at (-91.0000,2.3000,58.0000) face=7273  ticks=1877 peak=11.0000 m/s y=2.3000..2.3000
+PASS Crane between legs   gap=5.8557 m at (-92.0000,6.0000,-80.6667) face=8832  ticks=1135 peak=11.0000 m/s y=6.0000..6.0000
+PASS Silo gap   gap=2.8657 m at (-50.0000,8.0000,111.9917) face=796787  ticks=830 peak=11.0000 m/s y=8.0000..8.0000
+PASS West deck lower   gap=0.8993 m at (-93.0188,2.3000,26.5000) face=1672671  ticks=2444 peak=11.0000 m/s y=2.3000..2.3000
+PASS West deck upper   gap=1.9257 m at (-139.4937,12.6000,35.5000) face=679610  ticks=2444 peak=11.0000 m/s y=12.6000..12.6000
+PASS North deck   gap=0.8967 m at (-33.0188,7.5000,-101.5000) face=1675339  ticks=2182 peak=11.0000 m/s y=7.5000..7.5000
+PASS North freight wagon slot   gap=1.3423 m at (114.0000,2.0000,-18.8938) face=728897  ticks=1397 peak=11.0000 m/s y=2.0000..2.0000
+PASS North freight siding   gap=1.3423 m at (24.0750,2.0000,-116.0000) face=734297  ticks=1266 peak=11.0000 m/s y=2.0000..2.0000
+PASS North freight east shed   gap=2.3797 m at (132.0000,2.6000,-9.8188) face=660123  ticks=2095 peak=11.0000 m/s y=2.6000..2.6000
+PASS North freight east wall gap   gap=1.8797 m at (125.3146,2.1000,-27.5000) face=660123  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS North freight east second gap   gap=1.8797 m at (125.3146,2.1000,-41.5000) face=660123  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS North freight outer second gap   gap=1.8797 m at (33.5000,2.1000,-128.3146) face=663567  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS North freight outer shed   gap=1.4322 m at (20.0000,2.6000,-135.0000) face=666886  ticks=2095 peak=11.0000 m/s y=2.6000..2.6000
+PASS North freight outer wall gap   gap=1.8797 m at (47.5000,2.1000,-128.3146) face=663567  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS South freight wagon slot   gap=1.3423 m at (114.0000,2.0000,17.0833) face=738749  ticks=1397 peak=11.0000 m/s y=2.0000..2.0000
+PASS South freight siding   gap=1.3423 m at (25.9083,2.0000,116.0000) face=744280  ticks=1266 peak=11.0000 m/s y=2.0000..2.0000
+PASS South freight east shed   gap=2.3797 m at (132.0000,2.6000,9.8188) face=668750  ticks=2095 peak=11.0000 m/s y=2.6000..2.6000
+PASS South freight east wall gap   gap=1.8797 m at (125.3146,2.1000,34.5000) face=668751  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS South freight east second gap   gap=1.8797 m at (125.3146,2.1000,20.5000) face=668751  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS South freight outer second gap   gap=1.8797 m at (33.5000,2.1000,128.3146) face=671222  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+PASS South freight outer shed   gap=2.3797 m at (22.8188,2.6000,135.0000) face=671222  ticks=2095 peak=11.0000 m/s y=2.6000..2.6000
+PASS South freight outer wall gap   gap=1.8797 m at (47.5000,2.1000,128.3146) face=671222  ticks=786 peak=11.0000 m/s y=2.1000..2.1000
+72 passed, 0 blocked or below margin
+
+18 approaches × 2 stick profiles
+pilot_approaches.cpp
+Triangles 1683949 / 1683949  V5 750 g five-inch USB acro, God OFF, 480 Hz, radius 0.1843 m
+Planted response
+PASS Dome east departure   gap=1.8002 m at (57.5042,2.0000,0.0000) face=669026  ticks=2435 peak=14.0000 m/s y=2.0000..2.0000
+PASS Dome west departure   gap=1.8002 m at (-57.0042,2.0000,0.0000) face=674223  ticks=2915 peak=14.0000 m/s y=2.0000..2.0000
+PASS East mill return corridor   gap=0.9657 m at (88.6000,7.2000,14.2375) face=669529  ticks=1707 peak=9.0000 m/s y=7.2000..7.2000
+PASS Factory approach   gap=1.8002 m at (2.0000,2.0000,-90.5042) face=666735  ticks=982 peak=11.0000 m/s y=2.0000..2.0000
+PASS Silo gap 2   gap=2.8657 m at (-36.0000,7.0000,111.9917) face=796835  ticks=830 peak=11.0000 m/s y=7.0000..7.0000
+PASS Garage 1   gap=2.2274 m at (-72.0000,2.5500,-13.5250) face=754601  ticks=1191 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 2   gap=2.3307 m at (-55.4584,2.5500,-64.1500) face=686858  ticks=1191 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 3   gap=2.3307 m at (-31.8267,2.5500,-122.4449) face=686990  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 4   gap=2.3307 m at (-10.8333,2.5500,-141.0000) face=666794  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 5   gap=2.3307 m at (27.4623,2.5500,-81.9469) face=666902  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 6   gap=2.3307 m at (56.4623,2.5500,-57.9469) face=663098  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 7   gap=2.3307 m at (63.3805,2.5500,49.5095) face=670742  ticks=1465 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 8   gap=2.3307 m at (-39.1708,2.5500,73.6165) face=681686  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 9   gap=2.2990 m at (34.1494,2.5500,91.8582) face=748373  ticks=1738 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 10   gap=2.3307 m at (-134.6778,2.5500,53.5580) face=680102  ticks=1738 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 11   gap=1.9933 m at (-119.0000,2.5500,61.7500) face=791590  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 12   gap=2.1695 m at (-127.5250,2.5500,17.0000) face=759389  ticks=1191 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 13   gap=2.3307 m at (2.0000,2.5500,112.1667) face=671966  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+Precision response
+PASS Dome east departure   gap=1.8002 m at (57.5042,2.0000,0.0000) face=669026  ticks=2435 peak=14.0000 m/s y=2.0000..2.0000
+PASS Dome west departure   gap=1.8002 m at (-57.0042,2.0000,0.0000) face=674223  ticks=2915 peak=14.0000 m/s y=2.0000..2.0000
+PASS East mill return corridor   gap=0.9657 m at (88.6000,7.2000,14.2375) face=669529  ticks=1707 peak=9.0000 m/s y=7.2000..7.2000
+PASS Factory approach   gap=1.8002 m at (2.0000,2.0000,-68.0000) face=666735  ticks=982 peak=11.0000 m/s y=2.0000..2.0000
+PASS Silo gap 2   gap=2.8657 m at (-36.0000,7.0000,111.9917) face=796835  ticks=830 peak=11.0000 m/s y=7.0000..7.0000
+PASS Garage 1   gap=2.2274 m at (-72.0000,2.5500,-36.4833) face=754456  ticks=1191 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 2   gap=2.3307 m at (-55.4584,2.5500,-64.1500) face=686858  ticks=1191 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 3   gap=2.3307 m at (-31.8267,2.5500,-122.4449) face=686990  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 4   gap=2.3307 m at (-10.8333,2.5500,-141.0000) face=666794  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 5   gap=2.3307 m at (42.0204,2.5500,-78.9959) face=666903  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 6   gap=2.3307 m at (56.4623,2.5500,-57.9469) face=663098  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 7   gap=2.3307 m at (63.3805,2.5500,49.5095) face=670742  ticks=1465 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 8   gap=2.3307 m at (-39.1708,2.5500,73.6165) face=681686  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 9   gap=2.2990 m at (-0.1619,2.5500,90.1412) face=761488  ticks=1738 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 10   gap=2.3307 m at (-134.6778,2.5500,53.5580) face=680102  ticks=1738 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 11   gap=1.9933 m at (-119.0000,2.5500,61.7500) face=791590  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 12   gap=2.1695 m at (-150.4833,2.5500,17.0000) face=759244  ticks=1191 peak=10.0000 m/s y=2.5500..2.5500
+PASS Garage 13   gap=2.3307 m at (2.0000,2.5500,112.1667) face=671966  ticks=1464 peak=10.0000 m/s y=2.5500..2.5500
+36 passed, 0 blocked or below margin
+
+Aerobatics
+pilot_acro.cpp
+PASS V5 Planted  Power loop | altitude 50.000..56.064 m, peak 11.994 m/s, exit 1.815 m/s, arc 359.307 deg, end error 1.141 deg, last 100ms peak 0.000 deg/s, peak rate 184.022 deg/s
+PASS V5 Planted  Forward loop (Matty style) | altitude 50.000..54.841 m, peak 8.996 m/s, exit 2.792 m/s, arc 359.355 deg, end error 1.081 deg, last 100ms peak 0.000 deg/s, peak rate 184.045 deg/s
+PASS V5 Planted  Split-S | altitude 40.799..50.001 m, peak 12.835 m/s, exit 3.518 m/s, arc 360.104 deg, end error 3.442 deg, last 100ms peak 0.000 deg/s, peak rate 360.000 deg/s
+PASS V5 Planted  Quick bank reversal | altitude 49.396..50.014 m, peak 9.996 m/s, exit 7.260 m/s, arc 241.383 deg, end error 0.111 deg, last 100ms peak 0.000 deg/s, peak rate 303.699 deg/s
+4/4 airborne checks passed. Planted rates. No obstacles.
+
+Simulated polling
+pilot_timing.cpp
+PASS V5 Planted half-roll to 90 percent with 30 Hz sampling: 31.25 to 62.5 ms over 16 phases, simulator only.
+PASS V5 Planted half-roll to 90 percent with 60 Hz sampling: 31.25 to 45.8333 ms over 8 phases, simulator only.
+PASS V5 Planted half-roll to 90 percent with 120 Hz sampling: 31.25 to 37.5 ms over 4 phases, simulator only.
+
+Transmitter checks
+radio.cpp
+PASS Pocket endpoints, center/deadband, inversion, interlocks and invalid profiles
+
+Practice boundary
+zone.cpp
+Passed synthetic edge cases and all 48 bay directions
+
+Motor effects and legacy rate regression
+effects.cpp
+PASS 24 rate holds and centers on all profiles
+Dive yaw rad/s 8.41742e-20 x m -2.13e-05 motors 1.42178e-09
+PASS isolated pitch recovery at idle
+PASS transient pack droop and recovery
+PASS powered descent, clean-air escape and repeatable wake
+PASS 110000 randomized mixed-axis ticks
+PASS deck effect, clearance and sustained idle landing
+
+route/checks.txt
+Triangles 1683949. 5-inch USB roll pitch yaw throttle, God off. 60 fps. 480 Hz.
+Previous Precision reached an obstacle at 13.9 s with these new-profile inputs
+PASS 840 frames, 6720 ticks, 152.7 m, peak 15.14 m/s, bank 53.1 deg, height 0.9299 to 4.201 m, max rotation stick 0.4083
+Minimum hull clearance 0.8363 m at frame 399; no contacts or warnings. Camera tilt 13 degrees.
+Same inputs versus Precision: 13.91 s of common free flight, final separation 24.17 m.
+
+route/sweep.txt
+Loaded 1683949 of 1683949 triangles. Five-inch collision radius 0.18430 m
+PASS landing god=1 center Y=0.14445 m, settled range=0.11066 mm, peak speed=0.03541 m/s, after takeoff Y=1.05912 m, crash=0
+PASS wall god=1 contact R=56.53151 m, rebound=-2.30098 m/s, final R=55.46433 m, impacts=1, crash=0, steps=360
+PASS landing god=0 center Y=0.14445 m, settled range=0.11066 mm, peak speed=0.03541 m/s, after takeoff Y=1.05912 m, crash=0
+PASS wall god=0 contact R=56.53151 m, rebound=-2.30098 m/s, final R=56.53151 m, impacts=1, crash=1, steps=124
+PASS Traverse keyboard gap=1.53705 m, USB gap=0.01464 m, settled Y=0.01633 m, lift=0.46025 m, crash=0
+PASS West bay keyboard gap=1.30570 m, USB gap=0.01500 m, settled Y=0.14445 m, lift=0.46025 m, crash=0
+PASS Apron keyboard gap=1.45570 m, USB gap=0.01500 m, settled Y=0.14445 m, lift=0.46025 m, crash=0
+PASS Cab side keyboard gap=1.72079 m, USB gap=0.02667 m, settled Y=0.17872 m, lift=0.45922 m, crash=0
+PASS East bridge keyboard gap=1.48020 m, USB gap=0.01500 m, settled Y=0.19995 m, lift=0.46025 m, crash=0
+PASS North shaft keyboard gap=1.35020 m, USB gap=0.01500 m, settled Y=0.19995 m, lift=0.46025 m, crash=0
+PASS West gantry keyboard gap=1.38020 m, USB gap=0.01500 m, settled Y=0.19995 m, lift=0.46025 m, crash=0
+PASS Boiler house keyboard gap=1.42570 m, USB gap=0.01500 m, settled Y=0.14445 m, lift=0.46025 m, crash=0
+Shot 0 minimum clearance 0.83628 m at frame 398.50000 (6.64167 s), XYZ=[-10.23692,1.09784,0.15339]
+PASS 840 frames at 60.00000 fps, 5592 samples (<=3 cm), 0 contacts, minimum clearance 0.83628 m at frame 398.50000 (6.64167 s), XYZ=[-10.23692,1.09784,0.15339]
+
+audio/audio-results.txt
+PASS exact sample continuity over uneven callback sizes, hover RMS 0.0511193
+PASS silent paused startup, fade to zero, mute
+PASS stress clip peak -6.57439 dBFS
+PASS motor differential, wind and dome sends
+PASS 840 route frames at 60 fps, 672000 stereo samples, max path error 1.51358e-12 m, RMS -24.7166 dBFS, peak -12.7328 dBFS
+
+video.json
+{
+  "frames": 840,
+  "seconds": 14,
+  "width": 1920,
+  "height": 1080,
+  "sound": "48 kHz stereo",
+  "sample_frames": [
+    0,
+    40,
+    110,
+    191,
+    318,
+    410,
+    490,
+    548,
+    663,
+    750,
+    839
+  ],
+  "max_mean_error": 2.1975564236111116,
+  "sha256": "cc424d567982a0952d68b35b14a32efc7d647e8ef608f7e76c2dd31f0d90b939"
+}

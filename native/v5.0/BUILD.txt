@@ -1,0 +1,11 @@
+RedLine FPV V5 Pilot, single-site Unreal Engine 5.9 project
+Extract to a short local folder. Generate Visual Studio project files from
+RedLineFPV.uproject. Build RedLineFPVEditor in Development Editor Win64.
+Open /Game/Spots/grigny. Test in Standalone Game. Package Windows Shipping.
+All saved meshes, materials, the playable map and flight collision are
+included. No editor script needs to be run to play or package. The optional
+procedural helpers are for study. Build and package scripts reference the
+authoring machine. To run the showcase on another PC pass -Project with
+the folder containing the .uproject to FlightReview/route.ps1, followed by
+soundtest.ps1 with the same argument. They need MSVC for x64.
+Read CREDITS.txt for scan and texture licenses. Original code is MIT.

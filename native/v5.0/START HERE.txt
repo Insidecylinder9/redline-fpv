@@ -1,0 +1,48 @@
+REDLINE FPV   /   V5 PILOT
+LA ROTONDE    /   GRIGNY, FRANCE
+
+Extract the full Windows ZIP to a new folder. Open RedLineFPV.exe beside
+the Engine and RedLineFPV folders. No Unreal Editor or Epic login needed.
+Windows x64, DirectX 12 and the Microsoft Visual C++ x64 runtime are
+required. The pilot build is unsigned. Read PLAYER-TERMS.txt.
+
+FIRST FLIGHT
+Power off any real aircraft. Connect your transmitter by USB data cable.
+Choose USB Joystick on your radio. A matching saved profile loads on
+this PC. Check roll, pitch, yaw and throttle on the four meters.
+A new device requires calibration. Move only the requested stick and press
+Enter at each prompt. Leave throttle low and other sticks centered.
+Press Enter to start. Esc pauses. C recalibrates. J switches input.
+
+Start at Traverse with the 5-inch Bando Thrasher. Fly down the bridge and
+through a bay. Try West gantry for a longer approach toward the dome.
+Tab cycles eight launches. God mode starts on. Flight time is unlimited.
+The ceiling is 400 feet above the yard. Turn back at a boundary warning.
+
+FLIGHT CONTROLS
+Esc          Pause and resume. From the pause menu use X, Enter to quit.
+R            Restart at the launch point
+G            Toggle God mode or recover
+B / F        Mark a place in flight / return there
+T            Rewind
+V            Replay, Tab changes its speed
+H            Toggle flight display
+Keyboard     Arrows pitch and roll. W and S lift. A and D yaw.
+
+PAUSED SETTINGS
+P   Stick feel. Start with Planted. Precision is one press away.
+K   Physics. V5 Loaded is the new five-inch model. To compare with V4.1
+    from initial defaults, press K once and P once. K twice and P once
+    selects V1 Rotor Drag and Precision from the same defaults.
+Q   Quad size. P and Q reset to the selected launch.
+O   Temporary battery sag for V5 or V4.1 five-inch. Starts off.
+U   Motor sound volume including mute
+L   Graphics. Balanced is the default. Press once for Cinematic and
+    twice for Low Latency from Balanced.
+Y   Daylight             M   Motion blur
+Left / right   Field of view       Up / down   Camera tilt
+
+Lower throttle before reconnecting or returning from a focus change.
+Changing transmitter mixes or channel order calls for fresh calibration.
+Use this simulation to practice. A flight line in the game does not
+establish permission or safe access to any real site.
