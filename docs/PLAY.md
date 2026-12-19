@@ -29,7 +29,7 @@ Confirmed profiles are saved locally when Windows can identify one matching radi
 
 ## Your first flight in V5
 
-Use **Tab** at the menu to select **East bridge**. Start with the five-inch Bando Thrasher and Planted stick feel. Lower the throttle and press **Enter**. Raise the throttle gently and fly under the bridge. Aim for the large doorway ahead.
+Choose **01 / 08 · Traverse** and the **5″ Bando Thrasher**. Follow the [recommended starting settings](../README.md#recommended-starting-settings) for **Agile** stick feel and **V5 Loaded** physics. Lower throttle, center the other sticks and press **Enter**. Raise throttle gently and follow the turntable toward an open bay.
 
 With a radio you fly in acro. Centering the sticks stops rotation and holds your current attitude. Use a small opposite input to level out. On keyboard, assist starts enabled. Use **W/S** to climb or descend, **A/D** to yaw and the arrows to pitch and roll.
 

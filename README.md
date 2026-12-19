@@ -2,6 +2,10 @@
 
 **[Download V5 for Windows x64 · 790 MB](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/RedLine-FPV-V5-Pilot-Windows-x64.zip)**  ·  [Controller setup](docs/PLAY.md)  ·  [Flight video · MP4, 14 seconds](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/RedLine-FPV-V5-Pilot.mp4)
 
+**Start with V5 for flight testing.** Compare graphics, physics and quad sizes in one build and tell us how closely it matches your real quad. V1–V4 are milestones in the project's history. Earlier public downloads are kept for posterity so you can see how RedLine FPV evolved. V4 was a private development build.
+
+[Jump to the recommended settings](#recommended-starting-settings)
+
 Practice FPV in the abandoned roundhouse at Grigny, France. Pick one of eight launch points, dive through the workshops and fly back under the dome. Free flight is untimed, with no racing or scoring. God mode starts on so you can land, crash and keep practicing.
 
 [![Download the V5 flight video. The quad crosses the turntable under the Grigny dome.](docs/images/turntable50.jpg)](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/RedLine-FPV-V5-Pilot.mp4)
@@ -16,6 +20,31 @@ Practice FPV in the abandoned roundhouse at Grigny, France. Pick one of eight la
 **No radio?** Press **Esc** during setup for keyboard assist. Use **W/S** for lift, **A/D** for yaw and the arrow keys for pitch and roll.
 
 The free Windows build is unsigned. It requires DirectX 12 and the Microsoft Visual C++ x64 runtime. No Steam or Epic login is needed. [Player terms](docs/PLAYER-TERMS.txt) · [SHA-256 checksums](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/SHA256SUMS.txt) · [Troubleshooting](docs/PLAY.md)
+
+## Recommended starting settings
+
+For your first radio test, I recommend this setup at **La Rotonde, Grigny**. Open the menu with **Esc** and match the values below. V5 starts with Planted stick feel and Balanced graphics on a fresh install. Select **Agile** and **Low Latency** for this test.
+
+| Setting | Recommended value | Menu key |
+| --- | --- | --- |
+| Launch point | 01 / 08 · Traverse | Tab |
+| Quad | 5″ Bando Thrasher · 750 g | Q |
+| Input | USB Acro | J |
+| Stick feel | Agile | P |
+| Physics | **V5 Loaded** | K |
+| God mode | On | G |
+| Flight display | On | H |
+| Daylight | Midday | Y |
+| Graphics | Low Latency | L |
+| Motion blur | Light | M |
+| Camera tilt | 30° | ↑ / ↓ |
+| Field of view | 110° | ← / → |
+
+Only press a key if you need to change its setting. If physics shows Blended on the five-inch quad, press **K** once to reach **V5 Loaded**.
+
+**Try the same line twice.** Fly from Traverse along the turntable toward an open bay. Restart with **R** and change one setting at a time. Compare graphics with **L**, then physics with **K** on the five-inch quad. Use **Q** to try the 3.5″ and 7.5″ quads with their available physics models. V5 Loaded is specific to the five-inch.
+
+[Share flight feedback](https://github.com/Insidecylinder9/redline-fpv/issues/new/choose) with your real quad's weight, rates and camera angle. Where did the sim feel different during a throttle cut, bank reversal or dive recovery?
 
 ## What's new in V5
 
@@ -34,7 +63,9 @@ The turntable and cab adapt [David SEVE’s Grigny scan](https://sketchfab.com/3
 
 [Browse the C++ code](native/v5.0/Source/RedLineFPV) or [download the complete Unreal Engine 5.9 project](https://github.com/Insidecylinder9/redline-fpv/releases/download/v5.0.0/RedLine-FPV-V5-Pilot-UE59-Source.zip) with the map and assets. Follow [BUILD.txt](native/v5.0/BUILD.txt) in the extracted project. GitHub's automatic source archives omit the large game assets.
 
-## Other free versions
+## Version archive
+
+These downloads document earlier stages of development. [Use V5 for current flight testing](#recommended-starting-settings).
 
 | Download | What you can fly | Radio setup |
 | --- | --- | --- |
