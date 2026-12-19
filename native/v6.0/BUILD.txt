@@ -1,0 +1,32 @@
+RedLine FPV 6.0.0  /  Unreal Engine 5.9  /  Windows x64
+
+The release asset RedLine-FPV-V6-UE59-Source.zip includes the project,
+three saved maps, materials, meshes, flight data, runtime C++ and tests.
+GitHub's automatic source archives contain code but omit the large assets.
+
+Extract to a short local path. Install UE 5.9 separately and set up the
+Visual Studio 2022 C++ game development tools and Windows SDK. Generate
+project files for RedLineFPV.uproject, then build RedLineFPVEditor for
+Development Editor, Win64. Open /Game/Spots/grigny and use Standalone
+Game. Package Windows Shipping to test USB input outside the editor.
+DefaultGame.ini cooks grigny, meridian and corvid and stages FlightData.
+Keep all three .tri, .json and .verge sets together. No import pass is
+needed. Source-art import paths are anonymized. Use the saved assets.
+
+Example from a Developer PowerShell in this project directory, with
+REDLINE_UE_ROOT pointing at the folder containing the Engine directory
+
+$project = (Resolve-Path .\RedLineFPV.uproject).Path
+& "$env:REDLINE_UE_ROOT\Engine\Build\BatchFiles\Build.bat" RedLineFPVEditor Win64 Development "-Project=$project" -WaitMutex
+& "$env:REDLINE_UE_ROOT\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$project" -noP4 -platform=Win64 -clientconfig=Shipping -build -cook -stage -pak -iostore -package -unattended
+
+Run the staged game from Saved\StagedBuilds\Windows. The old repository
+native/Build.ps1 applies to historical versions through V3.
+
+The release retains the tested pilot's cooked metadata, including the
+Practice pilot 03 window title. A rebuild uses the public version string.
+The game code and flight settings are the same.
+
+The original code uses the MIT license. Preserve the credits and notices.
+Obtain the engine from Epic under its own terms. This archive contains
+neither engine source nor the editor. See CREDITS.txt for data sources.

@@ -1,0 +1,127 @@
+RedLine FPV  /  V6  /  Windows 6.0.0
+Materials, lighting and site-specific dressing revised. Toledo structures
+adapted from USGS Lower Maumee 2016 lidar via NOAA and USDA 2021 NAIP.
+The roof outlines, facade details and openings are approximations.
+See ohio-sources.md. Earlier component credits follow.
+
+RedLine FPV   /   V6   /   Workshop and surfaces
+La Rotonde at Badan depot, Grigny, France. Turntable scan by David SEVE. The V6 adaptation includes surface, masking, color and lighting edits. See the original scan credit and license below.
+New foliage, radio checks, menu and workshop geometry by RedLine FPV.
+Studio Small 09 by Sergej Majboroda, Poly Haven, CC0. https://polyhaven.com/a/studio_small_09
+Additional ground material credits follow. The previous edition's credits are retained below.
+
+# Material sources · RedLine FPV Build 2
+
+[Poly Haven](https://polyhaven.com/license) publishes the following assets under CC0. We used the 2,048 px diffuse and DirectX normal maps for in-game ground shading. Dimensions are from the published source metadata.
+
+| Scan | Contributor | Width, m | Pixels per metre |
+|---|---|---:|---:|
+| [Sparse Grass](https://polyhaven.com/a/sparse_grass) | Amal Kumar | 2.00 | 1024 |
+| [Withered Grass](https://polyhaven.com/a/withered_grass) | Charlotte Baglioni | 2.00 | 1024 |
+| [Gravel Stones](https://polyhaven.com/a/gravel_stones) | Amal Kumar | 2.00 | 1024 |
+| [Leaf Scattered Gravel](https://polyhaven.com/a/leaf_scattered_gravel) | Dimitrios Savva | 1.80 | 1138 |
+| [Brown Mud Leaves 01](https://polyhaven.com/a/brown_mud_leaves_01) | Rob Tuytel | 1.30 | 1575 |
+| [Concrete Floor 02](https://polyhaven.com/a/concrete_floor_02) | Rob Tuytel | 2.00 | 1024 |
+| [Tarred Gravel](https://polyhaven.com/a/tarred_gravel) | Dimitrios Savva | 2.20 | 931 |
+
+
+RedLine FPV V6   /   Corvid Point, La Rotonde and Meridian Garage
+Landscape additions
+
+USDA Farm Production and Conservation Business Center, 2020 Oregon and 2021 Ohio NAIP aerial imagery.
+USGS 3DEP and Oregon DOGAMI South Coast via NOAA. USGS Lower Maumee lidar.
+IGN · France Géoplateforme · BD ORTHO and LiDAR HD MNT, MNH and class rasters · retrieved 19 December 2026 · modified · Licence Ouverte 2.0.
+Poly Haven, Red Slate Roof Tiles 01, CC0.
+Kloofendal 48d Partly Cloudy (Pure Sky), Greg Zaal and Jarod Guest, Poly Haven, CC0.
+For source and modification details see coos-sources.md, coos-heights.md, ohio-sources.md, grigny-sources.md, grigny-outer.md and sky.md.
+
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+
+produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-90.
+
+Original asset credits follow.
+
+RedLine FPV   /   V5 Pilot   /   La Rotonde
+Pilot build   ·   Grigny, France
+
+TURNTABLE, OPERATOR CAB AND APRON
+
+“Photogrammetry - SNCF trains roundhouse, Grigny”
+David SEVE (hbvr)  ·  https://sketchfab.com/hbvr
+https://sketchfab.com/3d-models/photogrammetry-sncf-trains-roundhouse-grigny-bae49f85e82445e0b839da9124b5438b
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The original GLB is also titled “SNCF trains roundhouse in France”.
+Retrieved from the Objaverse archive with embedded authorship and licence.
+https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-035/bae49f85e82445e0b839da9124b5438b.glb
+SHA256 BDA199513DA8B222CA2DFD797050C770A1D24FD3AAB53E66DF6FE6E8E0DBBD37
+
+David SEVE's scan was scaled, leveled and rotated for the simulator.
+The game adds its own lighting, material response and collision geometry.
+Version 2.1 removed detached fragments and adjusted the outer apron.
+Version 2.2 adjusts atlas coordinates, beds the scan into new concrete,
+adds surface relief and reconstructs walkways, booth trim and a pit lining.
+V3 adds original workshops, a transfer bridge, the boiler house, rail stock,
+collapsed roof sections, industrial props, terrain, graffiti and vegetation.
+These are fictional additions outside the scan. The same credits apply
+to rendered screenshots and the private graphics comparison.
+The reconstructed parts are estimates. The photo pixels are from the scan.
+The wider building, equipment and surrounding grounds are artistic
+reconstructions. The CC BY 4.0 license covers the scan. It does not
+necessarily grant rights in every marking or trademark depicted. No
+endorsement by the creator, SNCF or the city is implied.
+
+HALL REFERENCES
+
+Regional heritage inventory IA69001604, Rotonde de Grigny
+https://patrimoine.auvergnerhonealpes.fr/dossier/IA69001604
+Interior and exterior photography for reference only
+https://www.deambulations-photos.com/portfolio/france/galerie-rotonde-sncf-grigny-69/
+https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/la-rotonde-centre-de-triage-ferroviaire
+The photographs were not used as textures.
+
+MATERIALS AND TOOLS
+
+Poly Haven surface maps  ·  CC0 1.0  ·  https://polyhaven.com/license
+See THIRD-PARTY.txt for the source list and additional software notices.
+
+Poly Haven, CC0 1.0
+https://polyhaven.com/a/rusty_iron_02
+https://polyhaven.com/a/rusty_metal_04
+
+RedLine FPV uses Unreal® Engine. Unreal® is a trademark or registered
+trademark of Epic Games, Inc. in the United States of America and elsewhere.
+Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
+
+V5 SURFACES AND SCENERY
+
+This version revises the scan shading and adds original workshop hardware,
+grounded masonry, an industrial rail valley, yard materials and photography-
+based sky lighting. The distant buildings and roads are fictional.
+The flight audio is synthesized from the simulated motors and motion.
+No recorded radio profile, real pilot video or other game content is included.
+
+Additional textures and sky by Poly Haven, CC0 1.0
+https://polyhaven.com/license
+https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+https://polyhaven.com/a/chipped_concrete
+https://polyhaven.com/a/concrete_debris
+https://polyhaven.com/a/concrete_floor_damaged_01
+https://polyhaven.com/a/rough_plaster_brick_02
+https://polyhaven.com/a/rough_plaster_broken
+
+REDLINE FPV V6 / SITE CREDITS
+Corvid Point and Meridian Garage are fictional practice locations. The
+build reuses original procedural geometry and the surface library credited
+above. V6 direction and review were assisted by Claude Opus 5.5.
+Implementation, Unreal captures and solver checks were assisted by Codex.
+The roundhouse attribution applies to the retained La Rotonde map.
+
+The yard, tower, gantries and estuary are original procedural work.
+Betaflight-style controls are independent simulator features.
+No endorsement by Betaflight, motor manufacturers or site operators.
+
+See GRAPHICS-CREDITS.md for the current surface and terrain sources.

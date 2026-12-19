@@ -1,5 +1,7 @@
 # Build RedLine FPV
 
+For **V6**, use the [complete Unreal project](https://github.com/Insidecylinder9/redline-fpv/releases/download/v6.0.0/RedLine-FPV-V6-UE59-Source.zip) and [V6 build instructions](../native/v6.0/BUILD.txt). The steps below apply to earlier versions.
+
 To fly immediately, choose the **Windows x64** or **Offline Web** package on the [releases page](https://github.com/Insidecylinder9/redline-fpv/releases). To change the game, download the matching source and follow one of the two paths below. Run commands from the repository root.
 
 The [MIT license](../LICENSE) covers the original game code. [Map and dependency rights](../RIGHTS.md) are separate. Unreal Engine comes from [Epic](https://www.unrealengine.com/download) under its own terms.

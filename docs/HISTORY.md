@@ -1,5 +1,9 @@
 # RedLine FPV build log
 
+## 6.0.0 · Three-site public playtest
+
+V6 adds Meridian Garage and Corvid Point, the 835 g five-inch setup, a radio-first launch screen, button-driven menus, and short-shutter motion blur. The one-site [V5 pilot](https://github.com/Insidecylinder9/redline-fpv/releases/tag/v5.0.1) remains available alongside earlier milestones.
+
 ## 3.0 · La Rotonde and the industrial yard
 
 The dome now opens onto a 158 m radius practice area. Four additional launch points bring the total to eight. Fly under or through the transfer bridge, dive the three-storey shaft, pass between the boiler stacks or return through the west gantry.

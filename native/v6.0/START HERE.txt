@@ -1,0 +1,30 @@
+REDLINE FPV  /  V6.0.0  /  WINDOWS x64 TEST RELEASE
+
+1   Extract All to a short folder such as C:\Games. Keep Engine and
+    RedLineFPV alongside RedLineFPV.exe. Read PLAYER-TERMS.txt before use.
+    Windows x64, a DirectX 12 GPU with Shader Model 6, current drivers and
+    the Microsoft Visual C++ x64 runtime are required. The game is unsigned.
+    Get the runtime from https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+2   Disconnect the flight battery from any real aircraft. Connect only the
+    radio with a USB data cable. Choose USB Joystick on the transmitter.
+    Open RedLineFPV.exe at the top of this folder. No accounts required.
+
+3   Calibrate a new radio using the on-screen prompts. See RADIO.txt.
+    Start at La Rotonde, Traverse. Wait for loading, lower throttle and
+    center the other sticks. Choose Fly when ready. Lift gently.
+
+4   Esc pauses. Use Level and pad to explore Meridian Garage and Corvid
+    Point. Use Settings to change graphics or controls. To exit, choose
+    Quit and then Quit to desktop. No radio? Choose Fly with keyboard.
+
+Try the five-inch 835 g My quad first. The default view uses Low Latency,
+Light motion blur, 30 degree camera tilt and 110 degree field of view.
+Meridian can hitch briefly while loading. Wait until the pad is ready.
+
+V6 has 27 pads across three sites. Practice is untimed. Respect real
+property access and local flight rules. The locations are interpretations.
+
+Project and test reports
+https://github.com/Insidecylinder9/redline-fpv
+https://github.com/Insidecylinder9/redline-fpv/issues

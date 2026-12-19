@@ -1,0 +1,35 @@
+REDLINE FPV  /  V6  /  USB RADIO SETUP
+
+Disconnect the flight battery from any real aircraft. Use a USB data
+cable with the radio in USB Joystick mode. Choose Radio at the pad,
+Controller on Home or Settings then Radio from the pause menu.
+
+A new device needs calibration. Move only the requested control. Hold
+each position steady and click Capture position or press Enter.
+
+  1   Throttle low, other sticks centered
+  2   Throttle full
+  3   Throttle low
+  4   Roll right
+  5   Roll left
+  6   Pitch forward
+  7   Pitch back
+  8   Yaw right
+  9   Yaw left
+ 10   Throttle low, other sticks centered
+
+Confirm that throttle reads zero at idle and the other three bars center.
+Check directions before flying. Use Calibrate to repeat the process.
+A known radio reuses its saved calibration on this PC.
+
+Wait for USB Acro and Radio ready. With throttle low, click Fly.
+If you mapped an arm switch in the simulator, move it off and then on
+at low throttle after loading. If the USB connection drops, lower the
+throttle, reconnect and verify the radio and bars before resuming.
+
+Keyboard assist is optional. Choose Fly with keyboard. W and S control
+lift, A and D yaw, and the arrow keys pitch and roll. Use USB Acro to
+compare flight response with your quad.
+
+When reporting an issue, include the controller model, USB mode, site,
+pad and settings. Keep personal profiles, logs and photos private.
